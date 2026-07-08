@@ -1,1 +1,7 @@
 How To Make Branches.txt
+node_modules/
+.env
+dist
+.ts-node
+.prisma
+pgsql/
