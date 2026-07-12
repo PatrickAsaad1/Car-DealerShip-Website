@@ -18,18 +18,23 @@
 
       <div class="links">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="Login.html" class="nav-link">Login</a>
-        <a href="Signup.html" class="nav-link">Register</a>
+
+        <span id="guest-links">
+          <a href="Login.html" class="nav-link">Login</a>
+          <a href="Signup.html" class="nav-link">Register</a>
+        </span>
+
         <a href="About-us.html" class="nav-link">About Us</a>
         <a href="Contact-Us.html" class="nav-link">Contact Us</a>
         <a href="Buy-Browse.html" class="nav-link">Buy/Browse</a>
+
+        <button id="signOutBtn" style="display: none">Sign Out</button>
       </div>
     </nav>
 
     <!-- Contact Dealer -->
     <main class="contact-dealer-wrapper">
       <div class="contact-dealer-container">
-
         <h1 class="dealer-title">Contact Dealer</h1>
 
         <p class="dealer-subtitle">
@@ -38,7 +43,6 @@
         </p>
 
         <form class="dealer-form">
-
           <input
             type="text"
             placeholder="Full Name"
@@ -66,10 +70,7 @@
             placeholder="Message (Optional)"
           ></textarea>
 
-          <button type="submit" class="buy-btn">
-            Send Inquiry
-          </button>
-
+          <button type="submit" class="buy-btn">Send Inquiry</button>
         </form>
 
         <div class="dealer-info">
@@ -80,9 +81,7 @@
           <p><strong>Email:</strong> yasenabdelfattah86@gmail.com</p>
           <p><strong>Hours:</strong> Mon - Sat | 9:00 AM - 7:00 PM</p>
         </div>
-
       </div>
     </main>
-
   </body>
 </html>

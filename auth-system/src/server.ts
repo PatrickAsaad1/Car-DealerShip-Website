@@ -1,9 +1,12 @@
 import dotenv from "dotenv";
-import express from "express"; // Make sure to import express
+import path from "path";
 import cors from "cors";
 
-// 1. Initialize environment variables
-dotenv.config();
+// Force dotenv to look in the parent folder of src
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
+
+import express from "express";
+// ... rest of your code
 
 // 2. Initialize the app
 const app = express();

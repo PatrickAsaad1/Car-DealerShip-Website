@@ -19,11 +19,17 @@
 
       <div class="links">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="Login.html" class="nav-link">Login</a>
-        <a href="Signup.html" class="nav-link">Register</a>
+
+        <span id="guest-links">
+          <a href="Login.html" class="nav-link">Login</a>
+          <a href="Signup.html" class="nav-link">Register</a>
+        </span>
+
         <a href="About-us.html" class="nav-link">About Us</a>
         <a href="Contact-Us.html" class="nav-link">Contact Us</a>
         <a href="Buy-Browse.html" class="nav-link">Buy/Browse</a>
+
+        <button id="signOutBtn" style="display: none">Sign Out</button>
       </div>
     </nav>
 
@@ -122,10 +128,15 @@
 
         <!-- Peugeot 208 -->
         <div class="car-card">
-          <img src="../Assets/2023-peugeot-inception-concept-10k-n6.jpg" alt="Peugeot 208" />
+          <img
+            src="../Assets/2023-peugeot-inception-concept-10k-n6.jpg"
+            alt="Peugeot 208"
+          />
           <div class="car-info">
             <h3>Peugeot 208</h3>
-            <p>Compact hatchback with stylish design and efficient performance.</p>
+            <p>
+              Compact hatchback with stylish design and efficient performance.
+            </p>
             <h4>$25,000</h4>
             <a href="Peugeot-208.html" class="car-btn">View Details</a>
           </div>

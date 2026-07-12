@@ -1,3 +1,39 @@
+console.log("Script.js is successfully loaded!");
+window.validateSignup = async function (event) {
+  if (event) event.preventDefault();
+  console.log("1. ValidateSignup started");
+
+  // Grab your data here
+  const email = document.getElementById("email").value;
+
+  const username = document.getElementById("username").value;
+
+  const password = document.getElementById("passwordInput").value;
+  console.log("2. Data collected:", { email, username, password });
+
+  try {
+    console.log("3. Sending fetch request...");
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, username, password }),
+    });
+
+    const data = await response.json();
+    console.log("4. Server response:", data);
+
+    if (response.ok) {
+      // Redirect to index.html upon successful registration
+      window.location.href = "index.html";
+    } else {
+      // Optional: Keep a console log for debugging errors
+      console.error("Registration failed:", result);
+    }
+  } catch (error) {
+    console.error("6. Network or Fetch error:", error);
+  }
+};
+
 // ============================================
 // TOGGLE PASSWORD VISIBILITY (Eye Icon)
 // ============================================
@@ -115,7 +151,7 @@ function validateLogin() {
 // SIGNUP VALIDATION
 // ============================================
 
-function validateSignup() {
+function validateSignup(event) {
   let UsernameInput = document.querySelector(".input-username");
   let Username = UsernameInput ? UsernameInput.value.trim() : "";
   let PasswordInput = document.querySelector(".input-password");
@@ -124,6 +160,7 @@ function validateSignup() {
   let ConfPass = ConfPassInput ? ConfPassInput.value.trim() : "";
   let EmailInput = document.querySelector(".input-email");
   let Email = EmailInput ? EmailInput.value.trim() : "";
+  if (event) event.preventDefault();
 
   const Uline = document.getElementById("Uline");
   const Pline = document.getElementById("Pline");
@@ -593,3 +630,56 @@ async function validateContactDealer() {
     console.error("Backend connection error:", error);
   }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const signupBtn = document.querySelector(".signup-btn");
+
+  if (signupBtn) {
+    signupBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      console.log("Button clicked!");
+
+      // Call your function here
+      // Make sure validateSignup is defined above this in Script.js
+      if (typeof validateSignup === "function") {
+        validateSignup(e);
+      } else {
+        console.error("validateSignup function is not defined!");
+      }
+    });
+  } else {
+    console.warn("Could not find button with class .signup-btn");
+  }
+});
+
+// ============================================
+// AUTH NAVIGATION TOGGLE
+// ============================================
+document.addEventListener("DOMContentLoaded", function () {
+  const guestLinks = document.getElementById("guest-links");
+  const signOutBtn = document.getElementById("signOutBtn");
+
+  // Check if authToken exists in storage
+  const token = localStorage.getItem("authToken");
+
+  if (guestLinks && signOutBtn) {
+    if (token) {
+      // User is logged in: Hide Login/Register, show Sign Out
+      guestLinks.style.display = "none";
+      signOutBtn.style.display = "inline-block";
+    } else {
+      // User is logged out: Show Login/Register, hide Sign Out
+      guestLinks.style.display = "inline-block";
+      signOutBtn.style.display = "none";
+    }
+  }
+
+  // Sign Out functionality
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", () => {
+      localStorage.removeItem("authToken"); // Remove token
+      window.location.href = "index.html"; // Redirect home
+    });
+  }
+});
+

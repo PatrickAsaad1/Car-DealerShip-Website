@@ -312,7 +312,7 @@ body {
 .links {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 50px;
 }
 
 .nav-item {
@@ -1038,17 +1038,16 @@ body {
 }
 
 .contact-dealer-container {
-    width: 67%;
-    max-width: 900px;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
-    padding: 30px;
-    color: white;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  width: 67%;
+  max-width: 900px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
 }
-
 
 .dealer-title {
   text-align: center;
@@ -1142,4 +1141,30 @@ body {
 }
 body.Audi-rs7 {
   overflow-y: auto;
+}
+
+#guest-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 35px !important;
+}
+
+#guest-links a.nav-link {
+  margin: 0 !important;
+}
+
+#signOutBtn {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: white !important;
+  font-family: inherit !important;
+  font-weight: bold !important;
+  font-style: italic !important;
+  font-size: 18px !important;
+  transition: color 0.3s !important;
+}
+
+#signOutBtn:hover {
+  color: red !important;
 }
