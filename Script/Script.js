@@ -491,7 +491,15 @@ function setupSearch() {
 function Check() {
   const page = getCurrentPage();
 
+  if (page.includes("Contact-Dealer-")) {
+    validateContactDealer();
+    return;
+  }
+
   switch (page) {
+    case "Contact-Dealer.html":
+      validateContactDealer();
+      break;
     case "Login.html":
       validateLogin();
       break;
@@ -530,3 +538,58 @@ document.addEventListener("DOMContentLoaded", function () {
   setupPasswordToggles();
   setupSearch();
 });
+
+// ============================================
+// NEW: CONTACT DEALER BACKEND LINK
+// ============================================
+async function validateContactDealer() {
+  const nameInput = document.querySelector(
+    ".dealer-input[placeholder='Your Name']",
+  );
+  const emailInput = document.querySelector(
+    ".dealer-input[placeholder='Your Email']",
+  );
+  const messageInput = document.querySelector(".dealer-message");
+
+  if (!nameInput || !emailInput || !messageInput) return;
+
+  const token = localStorage.getItem("authToken");
+  if (!token) {
+    alert("You must be logged in to send an inquiry.");
+    window.location.href = "Login.html";
+    return;
+  }
+
+  if (
+    nameInput.value.trim() === "" ||
+    emailInput.value.trim() === "" ||
+    messageInput.value.trim() === ""
+  ) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:3000/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim(),
+        carName: document.getElementById("carNameDisplay")?.innerText,
+      }),
+    });
+
+    if (response.ok) {
+      alert("Inquiry sent successfully!");
+    } else {
+      alert("Failed to send inquiry.");
+    }
+  } catch (error) {
+    console.error("Backend connection error:", error);
+  }
+}
