@@ -825,10 +825,12 @@ body {
   .Index-navbar {
     gap: 25px;
   }
-  .links {
+  .links,
+  #guest-links {
     gap: 15px;
   }
-  .nav-link {
+  .nav-link,
+  #signOutBtn {
     font-size: 15px;
   }
   .Index-navbar img {
@@ -892,6 +894,9 @@ body {
   .links {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 12px;
+  }
+  #guest-links {
     gap: 12px;
   }
   .hero-content,
@@ -1134,4 +1139,30 @@ body {
 }
 body.Audi-rs7 {
   overflow-y: auto;
+}
+
+#guest-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+#guest-links a.nav-link {
+  margin: 0;
+}
+
+#signOutBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+#signOutBtn:hover {
+  color: red;
 }

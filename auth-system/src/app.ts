@@ -16,6 +16,7 @@ app.use(cookieParser());
 app.use(morgan("dev"));
 
 // Routes
+app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
 
 // Test route

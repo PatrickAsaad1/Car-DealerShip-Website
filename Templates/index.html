@@ -20,11 +20,18 @@
 
       <div class="links">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="Login.html" class="nav-link">Login</a>
-        <a href="Signup.html" class="nav-link">Register</a>
+
+        <!-- Guest Links: Shows when logged out -->
+        <span id="guest-links">
+          <a href="Login.html" class="nav-link">Login</a>
+          <a href="Signup.html" class="nav-link">Register</a>
+        </span>
+
         <a href="About-us.html" class="nav-link">About Us</a>
         <a href="Contact-Us.html" class="nav-link">Contact Us</a>
         <a href="Buy-Browse.html" class="nav-link">Buy/Browse</a>
+        
+        <button id="signOutBtn" style="display: none">Sign Out</button>
       </div>
     </nav>
 
@@ -36,14 +43,12 @@
         Your trusted destination for browsing and buying premium cars.
       </p>
 
-      <a
-        href="Buy-Browse.html"
-        class="hero-btn"
-        title="Browse Cars
-      "
-      >
+      <a href="Buy-Browse.html" class="hero-btn" title="Browse Cars">
         Browse Cars
       </a>
     </main>
+
+    <!-- Script to handle all logic -->
+    <script src="../Script/Script.js"></script>
   </body>
 </html>

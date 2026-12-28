@@ -1,7 +1,8 @@
+import { Request, Response } from "express";
 import { authService } from "../services/auth.service";
 import { loginSchema, registerSchema } from "../validators/auth.validator";
 
-export const registerController = async (req: any, res: any) => {
+export const registerController = async (req: Request, res: Response) => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({
@@ -18,7 +19,7 @@ export const registerController = async (req: any, res: any) => {
   }
 };
 
-export const loginController = async (req: any, res: any) => {
+export const loginController = async (req: Request, res: Response) => {
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({
@@ -37,5 +38,5 @@ export const loginController = async (req: any, res: any) => {
 
 export const authController = {
   register: registerController,
-  login: loginController
+  login: loginController,
 };

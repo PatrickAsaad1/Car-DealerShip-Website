@@ -115,7 +115,8 @@ function validateLogin() {
 // SIGNUP VALIDATION
 // ============================================
 
-function validateSignup() {
+async function validateSignup(event) {
+  if (event) event.preventDefault();
   let UsernameInput = document.querySelector(".input-username");
   let Username = UsernameInput ? UsernameInput.value.trim() : "";
   let PasswordInput = document.querySelector(".input-password");
@@ -124,6 +125,7 @@ function validateSignup() {
   let ConfPass = ConfPassInput ? ConfPassInput.value.trim() : "";
   let EmailInput = document.querySelector(".input-email");
   let Email = EmailInput ? EmailInput.value.trim() : "";
+  const actionEl = document.getElementById("action");
 
   const Uline = document.getElementById("Uline");
   const Pline = document.getElementById("Pline");
@@ -235,14 +237,35 @@ function validateSignup() {
     return;
   }
 
-  document.getElementById("action").innerHTML = "SignUp Successful!";
-  if (Uline) Uline.style.backgroundColor = "green";
-  if (Pline) Pline.style.backgroundColor = "green";
-  if (Eline) Eline.style.backgroundColor = "green";
-  if (cPline) cPline.style.backgroundColor = "green";
-  setTimeout(function () {
-    window.location.href = "index.html";
-  }, 2000);
+  try {
+    if (actionEl) actionEl.innerHTML = "Creating account...";
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: Email, username: Username, password: Password }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      if (actionEl) actionEl.innerHTML = "SignUp Successful!";
+      if (Uline) Uline.style.backgroundColor = "green";
+      if (Pline) Pline.style.backgroundColor = "green";
+      if (Eline) Eline.style.backgroundColor = "green";
+      if (cPline) cPline.style.backgroundColor = "green";
+      setTimeout(function () {
+        window.location.href = "index.html";
+      }, 1500);
+    } else {
+      if (actionEl) {
+        actionEl.innerHTML = data.message || "Registration failed.";
+      }
+      if (Eline) Eline.style.backgroundColor = "red";
+    }
+  } catch (error) {
+    if (actionEl) actionEl.innerHTML = "Server is not responding!";
+    console.error("Registration error:", error);
+  }
 }
 
 // ============================================
@@ -475,7 +498,15 @@ function setupSearch() {
 function Check() {
   const page = getCurrentPage();
 
+  if (page.includes("Contact-Dealer-")) {
+    validateContactDealer();
+    return;
+  }
+
   switch (page) {
+    case "Contact-Dealer.html":
+      validateContactDealer();
+      break;
     case "Login.html":
       validateLogin();
       break;
@@ -514,3 +545,102 @@ document.addEventListener("DOMContentLoaded", function () {
   setupPasswordToggles();
   setupSearch();
 });
+
+// ============================================
+// NEW: CONTACT DEALER BACKEND LINK
+// ============================================
+async function validateContactDealer() {
+  const nameInput = document.querySelector(
+    ".dealer-input[placeholder='Your Name']",
+  );
+  const emailInput = document.querySelector(
+    ".dealer-input[placeholder='Your Email']",
+  );
+  const messageInput = document.querySelector(".dealer-message");
+
+  if (!nameInput || !emailInput || !messageInput) return;
+
+  const token = localStorage.getItem("authToken");
+  if (!token) {
+    alert("You must be logged in to send an inquiry.");
+    window.location.href = "Login.html";
+    return;
+  }
+
+  if (
+    nameInput.value.trim() === "" ||
+    emailInput.value.trim() === "" ||
+    messageInput.value.trim() === ""
+  ) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:3000/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim(),
+        carName: document.getElementById("carNameDisplay")?.innerText,
+      }),
+    });
+
+    if (response.ok) {
+      alert("Inquiry sent successfully!");
+    } else {
+      alert("Failed to send inquiry.");
+    }
+  } catch (error) {
+    console.error("Backend connection error:", error);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const signupBtn = document.querySelector(".signup-btn");
+
+  if (signupBtn) {
+    signupBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      validateSignup(e);
+    });
+  }
+});
+
+// ============================================
+// AUTH NAVIGATION TOGGLE
+// ============================================
+document.addEventListener("DOMContentLoaded", function () {
+  const guestLinks = document.getElementById("guest-links");
+  const signOutBtn = document.getElementById("signOutBtn");
+
+  // Check if a valid authToken exists in storage
+  const token = localStorage.getItem("authToken");
+  const isLoggedIn = Boolean(token && token !== "undefined" && token !== "null");
+
+  if (guestLinks && signOutBtn) {
+    if (isLoggedIn) {
+      // User is logged in: Hide Login/Register, show Sign Out
+      guestLinks.style.display = "none";
+      signOutBtn.style.display = "inline-block";
+    } else {
+      // User is logged out: Show Login/Register, hide Sign Out
+      guestLinks.style.display = "flex";
+      signOutBtn.style.display = "none";
+    }
+  }
+
+  // Sign Out functionality
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", () => {
+      localStorage.removeItem("authToken"); // Remove token
+      window.location.href = "index.html"; // Redirect home
+    });
+  }
+});
+
