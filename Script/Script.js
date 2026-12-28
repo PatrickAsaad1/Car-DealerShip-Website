@@ -31,10 +31,57 @@ function setupPasswordToggles() {
 // GET CURRENT PAGE NAME
 // ============================================
 
+const VALID_TEMPLATE_PAGES = [
+  "",
+  "404.html",
+  "About-us.html",
+  "Audi-RS7.html",
+  "BMW-IX3.html",
+  "Bmw-m4.html",
+  "Buy-Browse.html",
+  "ChangePass.html",
+  "Contact-dealer-Audi-rs7.html",
+  "Contact-dealer-BMW-IX3.html",
+  "Contact-dealer-bmw-m4.html",
+  "Contact-dealer-DODGE CHALLENGER SRT® HELLCAT.html",
+  "Contact-dealer-Dodge.html",
+  "Contact-dealer-Ford-Mustang.html",
+  "Contact-dealer-Hummer EV.html",
+  "Contact-dealer-Mercades-AMG-GT.html",
+  "Contact-dealer-Peugeot-208.html",
+  "Contact-dealer-Porche-911.html",
+  "Contact-dealer-Tesla-cybertruck.html",
+  "Contact-Us.html",
+  "DODGE CHALLENGER SRT® HELLCAT.html",
+  "Dodge.html",
+  "Ford-Mustang.html",
+  "Hummer EV.html",
+  "index.html",
+  "Login.html",
+  "Mercades-AMG-GT.html",
+  "OTP.html",
+  "Peugeot-208.html",
+  "Porche-911.html",
+  "SendOTP.html",
+  "Signup.html",
+  "Tesla-cybertruck.html",
+];
+
 function getCurrentPage() {
   const path = window.location.pathname;
   const page = path.split("/").pop();
-  return page;
+  try {
+    return decodeURIComponent(page);
+  } catch {
+    return page;
+  }
+}
+
+function enforceValidTemplatePage() {
+  const page = getCurrentPage();
+  if (!VALID_TEMPLATE_PAGES.includes(page)) {
+    window.location.replace("404.html");
+  }
 }
 
 // ============================================
@@ -242,7 +289,11 @@ async function validateSignup(event) {
     const response = await fetch("http://localhost:5000/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: Email, username: Username, password: Password }),
+      body: JSON.stringify({
+        email: Email,
+        username: Username,
+        password: Password,
+      }),
     });
 
     const data = await response.json();
@@ -541,7 +592,7 @@ function Check() {
 // ============================================
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("DOM fully loaded!");
+  enforceValidTemplatePage();
   setupPasswordToggles();
   setupSearch();
 });
@@ -621,7 +672,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Check if a valid authToken exists in storage
   const token = localStorage.getItem("authToken");
-  const isLoggedIn = Boolean(token && token !== "undefined" && token !== "null");
+  const isLoggedIn = Boolean(
+    token && token !== "undefined" && token !== "null",
+  );
 
   if (guestLinks && signOutBtn) {
     if (isLoggedIn) {
@@ -643,4 +696,3 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-

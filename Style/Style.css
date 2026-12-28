@@ -179,7 +179,8 @@ body {
 .signup-link,
 .login-link,
 .remember-link,
-.forgot-link {
+.forgot-link,
+.home-link {
   font-weight: bold;
   font-style: italic;
   color: white;
@@ -191,7 +192,8 @@ body {
 .signup-link:hover,
 .login-link:hover,
 .remember-link:hover,
-.forgot-link:hover {
+.forgot-link:hover,
+.home-link:hover {
   text-decoration: underline;
 }
 
@@ -204,7 +206,8 @@ body {
 }
 
 .remember-section,
-.forgot-section {
+.forgot-section,
+.home-section {
   margin-top: 10px;
 }
 
@@ -564,6 +567,34 @@ body {
   color: red;
   font-size: 22px;
   margin: 10px 0 15px 0;
+}
+
+.contact-us-button {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 50px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.contact-us-button:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.contact-us-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 /* Car detail button */
