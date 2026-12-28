@@ -1,9 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../config/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
-const prisma = new PrismaClient();
-const JWT_SECRET = process.env.JWT_SECRET || "super_secret_fallback_key";
+import { getJwtSecret } from "../middlewares/auth.middleware";
 
 export const authService = {
   register: async (data: any) => {
@@ -56,7 +54,7 @@ export const authService = {
       throw new Error("Invalid email or password");
     }
 
-    const token = jwt.sign({ userId: user.id, role: user.role }, JWT_SECRET, {
+    const token = jwt.sign({ userId: user.id, role: user.role }, getJwtSecret(), {
       expiresIn: "1d",
     });
 

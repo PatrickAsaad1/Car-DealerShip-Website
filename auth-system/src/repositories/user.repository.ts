@@ -7,10 +7,10 @@ export const findUserByEmail = async (email: string) => {
 };
 
 export const createUser = async (data: {
-  firstName: string;
-  lastName: string;
+  username: string;
   email: string;
   password: string;
+  role?: string;
 }) => {
   return prisma.user.create({
     data,

@@ -2,7 +2,8 @@ import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
 // Ensure you have your JWT_SECRET in your .env file
-const JWT_SECRET = process.env.JWT_SECRET || "your_fallback_secret_key";
+export const getJwtSecret = (): string =>
+  process.env.JWT_SECRET || "dev_fallback_secret_key";
 
 // Interface to allow req.user to be accessed in your controllers
 interface AuthRequest extends Request {
@@ -26,7 +27,7 @@ export const authMiddleware = (req: AuthRequest, res: Response, next: NextFuncti
 
   try {
     // 4. Verify the token using the secret key
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
     
     // 5. Attach decoded user information to the request object
     req.user = decoded;

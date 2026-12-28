@@ -240,6 +240,9 @@ function validateSignup() {
   if (Pline) Pline.style.backgroundColor = "green";
   if (Eline) Eline.style.backgroundColor = "green";
   if (cPline) cPline.style.backgroundColor = "green";
+  setTimeout(function () {
+    window.location.href = "index.html";
+  }, 2000);
 }
 
 // ============================================
@@ -415,37 +418,25 @@ function validateChangePass() {
 // ============================================
 
 function setupSearch() {
-  console.log("setupSearch() started");
-
   const searchInput = document.querySelector(".car-search");
   const searchBtn = document.querySelector(".search-btn");
   const carCards = document.querySelectorAll(".car-card");
-
-  console.log("searchInput:", searchInput);
-  console.log("searchBtn:", searchBtn);
-  console.log("carCards count:", carCards.length);
+  const noResultsMsg = document.getElementById("no-results-msg");
 
   // If no search elements exist, exit
   if (!searchInput || !searchBtn || carCards.length === 0) {
-    console.log("Search elements not found on this page, exiting.");
     return;
   }
 
-  console.log("Search elements found! Setting up event listeners...");
-
   function filterCars() {
     const searchTerm = searchInput.value.toLowerCase().trim();
-    console.log("Filtering for:", searchTerm || "(empty)");
-
     let visibleCount = 0;
 
     carCards.forEach(function (card) {
-      const carName = card
-        .querySelector(".car-info h3")
-        .textContent.toLowerCase();
-      const carDesc = card
-        .querySelector(".car-info p")
-        .textContent.toLowerCase();
+      const nameEl = card.querySelector(".car-info h3");
+      const descEl = card.querySelector(".car-info p");
+      const carName = nameEl ? nameEl.textContent.toLowerCase() : "";
+      const carDesc = descEl ? descEl.textContent.toLowerCase() : "";
 
       const matches =
         carName.includes(searchTerm) || carDesc.includes(searchTerm);
@@ -458,30 +449,23 @@ function setupSearch() {
       }
     });
 
-    console.log("Visible cars:", visibleCount);
+    if (noResultsMsg) {
+      noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
+    }
   }
 
   // Button click
-  searchBtn.addEventListener("click", function () {
-    console.log("Search button clicked!");
-    filterCars();
-  });
+  searchBtn.addEventListener("click", filterCars);
 
   // Enter key
   searchInput.addEventListener("keyup", function (event) {
     if (event.key === "Enter") {
-      console.log("Enter key pressed!");
       filterCars();
     }
   });
 
   // Live search (as you type)
-  searchInput.addEventListener("input", function () {
-    console.log("Input event fired!");
-    filterCars();
-  });
-
-  console.log("Search setup complete!");
+  searchInput.addEventListener("input", filterCars);
 }
 
 // ============================================
