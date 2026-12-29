@@ -376,6 +376,10 @@
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok || data?.user?.role?.toLowerCase() !== "admin") {
+              if (res.status === 401 || res.status === 403) {
+                localStorage.removeItem("authToken");
+                loginLink.style.display = "inline-block";
+              }
               gateMsg.textContent =
                 "Access denied. Admin privileges are required.";
               return;

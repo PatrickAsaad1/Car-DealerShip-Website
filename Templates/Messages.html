@@ -125,6 +125,7 @@
               headers: authHeaders(),
             });
             if (res.status === 401 || res.status === 403) {
+              localStorage.removeItem("authToken");
               gateText.textContent = "Session expired. Please log in again.";
               loginLink.style.display = "inline-block";
               return;

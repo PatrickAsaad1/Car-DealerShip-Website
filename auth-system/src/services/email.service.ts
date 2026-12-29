@@ -44,6 +44,15 @@ function getTransporter(): SmtpTransport | null {
   }
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function sendOtpEmail(
   toEmail: string,
   username: string,
@@ -54,6 +63,13 @@ export async function sendOtpEmail(
     process.env.SMTP_FROM || process.env.SMTP_USER || "no-reply@autohub.local";
 
   if (!transporter) {
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "[email] SMTP is not configured in production; OTP email could not be sent.",
+      );
+      return { delivered: false };
+    }
+
     console.log(
       `\n========================================\n` +
         `[DEV PASSWORD RESET OTP]\n` +
@@ -65,6 +81,9 @@ export async function sendOtpEmail(
     return { delivered: false };
   }
 
+  const safeUsername = escapeHtml(username);
+  const safeOtp = escapeHtml(otp);
+
   await transporter.sendMail({
     from,
     to: toEmail,
@@ -73,10 +92,10 @@ export async function sendOtpEmail(
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; background: #111; color: #fff; border-radius: 12px;">
         <h2 style="margin-top: 0; color: #ff4444;">AutoHub Password Reset</h2>
-        <p>Hello <strong>${username}</strong>,</p>
+        <p>Hello <strong>${safeUsername}</strong>,</p>
         <p>Use the verification code below to reset your password:</p>
         <div style="font-size: 32px; font-weight: bold; letter-spacing: 6px; text-align: center; padding: 16px; background: #222; border-radius: 8px; margin: 20px 0;">
-          ${otp}
+          ${safeOtp}
         </div>
         <p style="color: #bbb; font-size: 13px;">This code expires in 10 minutes. If you did not request this, please ignore this email.</p>
       </div>

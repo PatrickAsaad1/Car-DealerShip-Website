@@ -209,7 +209,7 @@ function validateLogin() {
   if (Pline) Pline.style.backgroundColor = "#666";
 
   if (Username === "" && Password === "") {
-    document.getElementById("action").innerHTML =
+    document.getElementById("action").textContent =
       "Please Enter Your Username and Password";
     if (Uline) Uline.style.backgroundColor = "red";
     if (Pline) Pline.style.backgroundColor = "red";
@@ -217,46 +217,46 @@ function validateLogin() {
   }
 
   if (Username === "") {
-    document.getElementById("action").innerHTML = "Please Enter Your Username";
+    document.getElementById("action").textContent = "Please Enter Your Username";
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Password === "") {
-    document.getElementById("action").innerHTML = "Please Enter Your Password";
+    document.getElementById("action").textContent = "Please Enter Your Password";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Password.length < 8) {
-    document.getElementById("action").innerHTML =
+    document.getElementById("action").textContent =
       "Password Must Be At Least 8 Characters Long";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Password.length >= 64) {
-    document.getElementById("action").innerHTML =
+    document.getElementById("action").textContent =
       "Password Must Be Less Than 64 Characters Long";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Username.length >= 32) {
-    document.getElementById("action").innerHTML =
+    document.getElementById("action").textContent =
       "Username Must Be Less Than 32 Characters Long";
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Username.length < 3) {
-    document.getElementById("action").innerHTML =
+    document.getElementById("action").textContent =
       "Username Must Be At Least 3 Characters Long";
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
-  document.getElementById("action").innerHTML =
+  document.getElementById("action").textContent =
     "Login Successful! Redirecting...";
   if (Uline) Uline.style.backgroundColor = "green";
   if (Pline) Pline.style.backgroundColor = "green";
@@ -707,6 +707,24 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+function sanitizeUrl(url, fallback) {
+  const raw = String(url || "").trim();
+  if (!raw) return fallback || "";
+  if (raw.startsWith("//")) return fallback || "";
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return raw;
+      }
+      return fallback || "";
+    } catch {
+      return fallback || "";
+    }
+  }
+  return raw;
+}
+
 async function loadDynamicCars() {
   const grid = document.querySelector(".cars-grid");
   if (!grid) return;
@@ -722,9 +740,12 @@ async function loadDynamicCars() {
       card.className = "car-card car-appear";
       const safeName = escapeHtml(car.name);
       const safeSubtitle = escapeHtml(car.subtitle);
-      const safeImage = escapeHtml(car.imageUrl);
+      const safeImage = escapeHtml(sanitizeUrl(car.imageUrl, ""));
       const formattedPrice = Number(car.price || 0).toLocaleString("en-US");
-      const detailHref = car.detailUrl ? escapeHtml(car.detailUrl) : `Contact-Us.html`;
+      const safeDetailUrl = sanitizeUrl(car.detailUrl, "");
+      const detailHref = safeDetailUrl
+        ? escapeHtml(safeDetailUrl)
+        : `Contact-Us.html`;
 
       card.innerHTML =
         `<img src="${safeImage}" alt="${safeName}" loading="lazy" />` +
@@ -732,7 +753,7 @@ async function loadDynamicCars() {
         `<h3>${safeName}</h3>` +
         `<p>${safeSubtitle}</p>` +
         `<h4>$${formattedPrice}</h4>` +
-        `<a href="${detailHref}" class="car-btn">${car.detailUrl ? "View Details" : "Inquire Now"}</a>` +
+        `<a href="${detailHref}" class="car-btn">${safeDetailUrl ? "View Details" : "Inquire Now"}</a>` +
         `</div>`;
 
       grid.prepend(card);
@@ -907,7 +928,9 @@ async function validateContactDealer(event) {
     } else {
       showDealerStatus(
         form,
-        result.message || "Could not send your inquiry. Please try again.",
+        escapeHtml(
+          result.message || "Could not send your inquiry. Please try again.",
+        ),
         true,
       );
     }

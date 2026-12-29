@@ -20,10 +20,23 @@ import { sendOtpEmail } from "./email.service";
 
 const OTP_EXPIRY_MINUTES = 10;
 const MAX_OTP_ATTEMPTS = 5;
+const BCRYPT_SALT_ROUNDS = 12;
+// Precomputed dummy hash to equalize timing when a login user does not exist
+const DUMMY_PASSWORD_HASH =
+  "$2b$12$C6UzMDM.H6dfI/f/IKcEe.O2Q9N6z0P1kE5dC8yH7qW9xZ3aB4cDe";
+
+function passwordFingerprint(passwordHash: string): string {
+  return crypto
+    .createHash("sha256")
+    .update(passwordHash)
+    .digest("hex")
+    .slice(0, 16);
+}
 
 interface ResetTokenPayload extends JwtPayload {
   email: string;
   purpose: "password_reset";
+  pwf?: string;
 }
 
 export class AuthError extends Error {
@@ -60,8 +73,7 @@ export const authService = {
       throw new AuthError("Email is already in use", 409);
     }
 
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    const hashedPassword = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
 
     return createUser({
       username,
@@ -78,6 +90,7 @@ export const authService = {
     const user = await findUserByEmailOrUsername(identifier);
 
     if (!user) {
+      await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
       throw new AuthError("Invalid email/username or password", 401);
     }
 
@@ -99,9 +112,14 @@ export const authService = {
       );
     }
 
-    const token = jwt.sign({ userId: user.id, role: user.role }, getJwtSecret(), {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { userId: user.id, role: user.role },
+      getJwtSecret(),
+      {
+        algorithm: "HS256",
+        expiresIn: "1d",
+      },
+    );
 
     const { password: _, ...userWithoutPassword } = user;
 
@@ -135,7 +153,7 @@ export const authService = {
 
     // Generate cryptographically random 6-digit OTP
     const otp = crypto.randomInt(100000, 1000000).toString();
-    const otpHash = await bcrypt.hash(otp, 10);
+    const otpHash = await bcrypt.hash(otp, BCRYPT_SALT_ROUNDS);
     const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
     // Invalidate any previous unused OTPs for this email
@@ -203,10 +221,13 @@ export const authService = {
       data: { used: true },
     });
 
+    const user = await findUserByEmail(email);
+    const pwf = user ? passwordFingerprint(user.password) : undefined;
+
     const resetToken = jwt.sign(
-      { email, purpose: "password_reset" },
+      { email, purpose: "password_reset", pwf },
       getJwtSecret(),
-      { expiresIn: "15m" },
+      { algorithm: "HS256", expiresIn: "15m" },
     );
 
     return {
@@ -218,10 +239,9 @@ export const authService = {
   resetPassword: async (data: ResetPasswordInput) => {
     let payload: ResetTokenPayload;
     try {
-      payload = jwt.verify(
-        data.resetToken,
-        getJwtSecret(),
-      ) as ResetTokenPayload;
+      payload = jwt.verify(data.resetToken, getJwtSecret(), {
+        algorithms: ["HS256"],
+      }) as ResetTokenPayload;
     } catch {
       throw new AuthError(
         "Reset session expired or invalid. Please request a new OTP.",
@@ -233,7 +253,23 @@ export const authService = {
       throw new AuthError("Invalid reset token.", 401);
     }
 
-    const hashedPassword = await bcrypt.hash(data.newPassword, 10);
+    const user = await findUserByEmail(payload.email);
+    if (!user) {
+      throw new AuthError("Invalid reset token.", 401);
+    }
+
+    // Enforce single-use reset tokens by binding to the current password hash
+    if (payload.pwf && payload.pwf !== passwordFingerprint(user.password)) {
+      throw new AuthError(
+        "This reset token has already been used. Please request a new OTP.",
+        401,
+      );
+    }
+
+    const hashedPassword = await bcrypt.hash(
+      data.newPassword,
+      BCRYPT_SALT_ROUNDS,
+    );
     await updateUserPassword(payload.email, hashedPassword);
 
     return {

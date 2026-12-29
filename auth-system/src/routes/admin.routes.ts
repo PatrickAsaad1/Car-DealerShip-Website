@@ -23,6 +23,7 @@ import {
   authMiddleware,
   requireAdmin,
 } from "../middlewares/auth.middleware";
+import { validateUuidParam } from "../middlewares/security.middleware";
 
 const router = Router();
 
@@ -53,17 +54,17 @@ router.get("/stats", async (_req: AuthRequest, res: Response) => {
 // Cars management
 router.get("/cars", listCars);
 router.post("/cars", createCar);
-router.put("/cars/:id", updateCar);
-router.delete("/cars/:id", deleteCar);
+router.put("/cars/:id", validateUuidParam("id"), updateCar);
+router.delete("/cars/:id", validateUuidParam("id"), deleteCar);
 
 // Inquiries management
 router.get("/inquiries", listInquiries);
-router.patch("/inquiries/:id", updateInquiryStatus);
-router.delete("/inquiries/:id", deleteInquiry);
+router.patch("/inquiries/:id", validateUuidParam("id"), updateInquiryStatus);
+router.delete("/inquiries/:id", validateUuidParam("id"), deleteInquiry);
 
 // Accounts & email ban management
 router.get("/users", listUsers);
-router.delete("/users/:id", deleteUser);
+router.delete("/users/:id", validateUuidParam("id"), deleteUser);
 router.get("/banned-emails", listBannedEmails);
 router.post("/ban-email", banEmail);
 router.delete("/ban-email/:email", unbanEmail);

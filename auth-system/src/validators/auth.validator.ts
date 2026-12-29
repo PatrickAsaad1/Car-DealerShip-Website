@@ -2,9 +2,20 @@ import { z } from "zod";
 
 // Defines the validation rules for a new user registration
 export const registerSchema = z.object({
-  username: z.string().trim().min(3, "Username must be at least 3 characters"),
-  email: z.string().trim().toLowerCase().email("Invalid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  username: z
+    .string()
+    .trim()
+    .min(3, "Username must be at least 3 characters")
+    .max(31, "Username must be less than 32 characters")
+    .regex(
+      /^[a-zA-Z0-9_.\- ]+$/,
+      "Username can only contain letters, numbers, spaces, and _ . -",
+    ),
+  email: z.string().trim().toLowerCase().email("Invalid email address").max(254),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(63, "Password must be less than 64 characters"),
 });
 
 // Defines the validation rules for a user login (accepts email or username)

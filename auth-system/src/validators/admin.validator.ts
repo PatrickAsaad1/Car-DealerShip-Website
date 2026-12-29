@@ -1,5 +1,29 @@
 import { z } from "zod";
 
+function isSafeUrl(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return true;
+  // Block dangerous URI schemes (javascript:, data:, vbscript:, file:, etc.)
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+  // Reject protocol-relative URLs (//evil.com)
+  if (trimmed.startsWith("//")) return false;
+  return true;
+}
+
+const safeUrlSchema = (label: string, max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .refine(isSafeUrl, `${label} must be a relative path or http/https URL`);
+
 export const carSchema = z.object({
   name: z.string().trim().min(2, "Car name is required").max(120),
   subtitle: z.string().trim().min(2, "Short description is required").max(220),
@@ -19,8 +43,11 @@ export const carSchema = z.object({
   driveType: z.string().trim().min(1, "Drive type is required").max(50),
   acceleration: z.string().trim().min(1, "0-100 km/h is required").max(50),
   description: z.string().trim().min(5, "Description is required").max(2000),
-  imageUrl: z.string().trim().min(1, "Image URL is required").max(500),
-  detailUrl: z.string().trim().max(300).optional().default(""),
+  imageUrl: safeUrlSchema("Image URL", 500).refine(
+    (v) => v.length >= 1,
+    "Image URL is required",
+  ),
+  detailUrl: safeUrlSchema("Detail URL", 300).optional().default(""),
 });
 
 export const carUpdateSchema = carSchema.partial();

@@ -137,7 +137,21 @@ export const banEmail = async (req: AuthRequest, res: Response) => {
 
 export const unbanEmail = async (req: AuthRequest, res: Response) => {
   const rawEmail = String(req.params.email || "");
-  const email = decodeURIComponent(rawEmail).trim().toLowerCase();
+  let email: string;
+  try {
+    email = decodeURIComponent(rawEmail).trim().toLowerCase();
+  } catch {
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid email encoding." });
+  }
+
+  const emailCheck = z.string().email().safeParse(email);
+  if (!emailCheck.success) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid email address." });
+  }
 
   try {
     const existing = await prisma.bannedEmail.findUnique({ where: { email } });
