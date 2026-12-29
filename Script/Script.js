@@ -1,3 +1,82 @@
+function getApiBaseUrl() {
+  if (
+    window.location.protocol === "http:" ||
+    window.location.protocol === "https:"
+  ) {
+    return window.location.origin;
+  }
+  return "http://localhost:5000";
+}
+
+function setActionMessage(message, color) {
+  const actionEl = document.getElementById("action");
+  if (!actionEl) return;
+  actionEl.textContent = message;
+  if (color) {
+    actionEl.style.color = color;
+    actionEl.style.fontWeight = "bold";
+  } else {
+    actionEl.style.color = "white";
+    actionEl.style.fontWeight = "normal";
+  }
+}
+
+// ============================================
+// RESPONSIVE MOBILE NAVBAR TOGGLE
+// ============================================
+function setupMobileNav() {
+  document.querySelectorAll(".Index-navbar").forEach(function (navbar) {
+    const links = navbar.querySelector(".links");
+    if (!links || navbar.querySelector(".nav-toggle")) return;
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "nav-toggle";
+    toggleBtn.setAttribute("aria-label", "Toggle navigation menu");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.innerHTML =
+      '<span class="nav-toggle-bar"></span>' +
+      '<span class="nav-toggle-bar"></span>' +
+      '<span class="nav-toggle-bar"></span>';
+
+    navbar.insertBefore(toggleBtn, links);
+
+    function setOpen(isOpen) {
+      navbar.classList.toggle("nav-open", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    toggleBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setOpen(!navbar.classList.contains("nav-open"));
+    });
+
+    links.querySelectorAll("a, button").forEach(function (item) {
+      item.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!navbar.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 768) {
+        setOpen(false);
+      }
+    });
+  });
+}
+
 // ============================================
 // TOGGLE PASSWORD VISIBILITY (Eye Icon)
 // ============================================
@@ -187,12 +266,11 @@ async function validateSignup(event) {
   let UsernameInput = document.querySelector(".input-username");
   let Username = UsernameInput ? UsernameInput.value.trim() : "";
   let PasswordInput = document.querySelector(".input-password");
-  let Password = PasswordInput ? PasswordInput.value.trim() : "";
+  let Password = PasswordInput ? PasswordInput.value : "";
   let ConfPassInput = document.querySelector(".input-confpassword");
-  let ConfPass = ConfPassInput ? ConfPassInput.value.trim() : "";
+  let ConfPass = ConfPassInput ? ConfPassInput.value : "";
   let EmailInput = document.querySelector(".input-email");
   let Email = EmailInput ? EmailInput.value.trim() : "";
-  const actionEl = document.getElementById("action");
 
   const Uline = document.getElementById("Uline");
   const Pline = document.getElementById("Pline");
@@ -205,8 +283,10 @@ async function validateSignup(event) {
   if (cPline) cPline.style.backgroundColor = "#666";
 
   if (Email === "" && Username === "" && Password === "") {
-    document.getElementById("action").innerHTML =
-      "Please Enter Your Email, Username and Password";
+    setActionMessage(
+      "Please Enter Your Email, Username and Password",
+      "#dc3545",
+    );
     if (Eline) Eline.style.backgroundColor = "red";
     if (Uline) Uline.style.backgroundColor = "red";
     if (Pline) Pline.style.backgroundColor = "red";
@@ -214,99 +294,101 @@ async function validateSignup(event) {
   }
 
   if (Username === "" && Password === "") {
-    document.getElementById("action").innerHTML =
-      "Please Enter Your Username and Password";
+    setActionMessage("Please Enter Your Username and Password", "#dc3545");
     if (Uline) Uline.style.backgroundColor = "red";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Email === "" && Password === "") {
-    document.getElementById("action").innerHTML =
-      "Please Enter Your Email and Password";
+    setActionMessage("Please Enter Your Email and Password", "#dc3545");
     if (Eline) Eline.style.backgroundColor = "red";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Email === "" && Username === "") {
-    document.getElementById("action").innerHTML =
-      "Please Enter Your Email and Username";
+    setActionMessage("Please Enter Your Email and Username", "#dc3545");
     if (Eline) Eline.style.backgroundColor = "red";
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Email === "") {
-    document.getElementById("action").innerHTML = "Please Enter Your Email";
+    setActionMessage("Please Enter Your Email", "#dc3545");
     if (Eline) Eline.style.backgroundColor = "red";
     return;
   }
 
   if (Username === "") {
-    document.getElementById("action").innerHTML = "Please Enter Your Username";
+    setActionMessage("Please Enter Your Username", "#dc3545");
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Password === "") {
-    document.getElementById("action").innerHTML = "Please Enter Your Password";
+    setActionMessage("Please Enter Your Password", "#dc3545");
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Password.length < 8) {
-    document.getElementById("action").innerHTML =
-      "Password Must Be At Least 8 Characters Long";
+    setActionMessage(
+      "Password Must Be At Least 8 Characters Long",
+      "#dc3545",
+    );
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (Password.length >= 64) {
-    document.getElementById("action").innerHTML =
-      "Password Must Be Less Than 64 Characters Long";
+    setActionMessage(
+      "Password Must Be Less Than 64 Characters Long",
+      "#dc3545",
+    );
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
 
   if (!Email.includes("@") || !Email.includes(".")) {
-    document.getElementById("action").innerHTML =
-      "Please Enter A Valid Email Address";
+    setActionMessage("Please Enter A Valid Email Address", "#dc3545");
     if (Eline) Eline.style.backgroundColor = "red";
     return;
   }
 
   if (ConfPass === "") {
-    document.getElementById("action").innerHTML =
-      "Please Confirm Your Password";
+    setActionMessage("Please Confirm Your Password", "#dc3545");
     if (cPline) cPline.style.backgroundColor = "red";
     return;
   }
 
   if (ConfPass !== Password) {
-    document.getElementById("action").innerHTML =
-      "Confirm Password Is Incorrect";
+    setActionMessage("Confirm Password Is Incorrect", "#dc3545");
     if (cPline) cPline.style.backgroundColor = "red";
     return;
   }
 
   if (Username.length >= 32) {
-    document.getElementById("action").innerHTML =
-      "Username Must Be Less Than 32 Characters Long";
+    setActionMessage(
+      "Username Must Be Less Than 32 Characters Long",
+      "#dc3545",
+    );
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Username.length < 3) {
-    document.getElementById("action").innerHTML =
-      "Username Must Be At Least 3 Characters Long";
+    setActionMessage(
+      "Username Must Be At Least 3 Characters Long",
+      "#dc3545",
+    );
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   try {
-    if (actionEl) actionEl.innerHTML = "Creating account...";
-    const response = await fetch("http://localhost:5000/api/auth/register", {
+    setActionMessage("Creating account...");
+    const response = await fetch(`${getApiBaseUrl()}/api/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -316,25 +398,23 @@ async function validateSignup(event) {
       }),
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (response.ok) {
-      if (actionEl) actionEl.innerHTML = "SignUp Successful!";
+      setActionMessage("SignUp Successful! Redirecting to login...", "#28a745");
       if (Uline) Uline.style.backgroundColor = "green";
       if (Pline) Pline.style.backgroundColor = "green";
       if (Eline) Eline.style.backgroundColor = "green";
       if (cPline) cPline.style.backgroundColor = "green";
       setTimeout(function () {
-        window.location.href = "index.html";
+        window.location.href = "Login.html";
       }, 1500);
     } else {
-      if (actionEl) {
-        actionEl.innerHTML = data.message || "Registration failed.";
-      }
+      setActionMessage(data.message || "Registration failed.", "#dc3545");
       if (Eline) Eline.style.backgroundColor = "red";
     }
   } catch (error) {
-    if (actionEl) actionEl.innerHTML = "Server is not responding!";
+    setActionMessage("Server is not responding!", "#dc3545");
     console.error("Registration error:", error);
   }
 }
@@ -730,17 +810,20 @@ function Check(event) {
 
 document.addEventListener("DOMContentLoaded", function () {
   enforceValidTemplatePage();
+  setupMobileNav();
   setupLogoProtection();
   setupPasswordToggles();
   setupSearch();
   setupContactDealerForms();
 
-  const signupBtn = document.querySelector(".signup-btn");
-  if (signupBtn) {
-    signupBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      validateSignup(e);
-    });
+  const signupForm = document.getElementById("signupForm");
+  if (signupForm) {
+    signupForm.addEventListener("submit", validateSignup);
+  } else {
+    const signupBtn = document.querySelector(".signup-btn");
+    if (signupBtn) {
+      signupBtn.addEventListener("click", validateSignup);
+    }
   }
 
   // AUTH NAVIGATION TOGGLE

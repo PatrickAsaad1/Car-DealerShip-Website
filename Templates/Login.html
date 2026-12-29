@@ -79,25 +79,36 @@
     <script>
       const loginForm = document.getElementById("loginForm");
       const actionText = document.getElementById("action");
+      const uLine = document.getElementById("Uline");
+      const pLine = document.getElementById("Pline");
+
+      const apiBaseUrl =
+        window.location.protocol === "http:" ||
+        window.location.protocol === "https:"
+          ? window.location.origin
+          : "http://localhost:5000";
 
       loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const email = document.getElementById("email").value;
+        const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
+
+        if (uLine) uLine.style.backgroundColor = "#666";
+        if (pLine) pLine.style.backgroundColor = "#666";
 
         actionText.innerText = "Logging in...";
         actionText.style.color = "white";
         actionText.style.fontWeight = "normal";
 
         try {
-          const response = await fetch("http://localhost:5000/api/auth/login", {
+          const response = await fetch(`${apiBaseUrl}/api/auth/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
           });
 
-          const result = await response.json();
+          const result = await response.json().catch(() => ({}));
 
           if (response.ok) {
             const token = result.data?.token || result.token;
@@ -109,15 +120,20 @@
             actionText.innerText = "Login complete!";
             actionText.style.color = "#28a745";
             actionText.style.fontWeight = "bold";
+            if (uLine) uLine.style.backgroundColor = "green";
+            if (pLine) pLine.style.backgroundColor = "green";
 
             setTimeout(() => {
               window.location.href = "index.html";
             }, 1000);
           } else {
-            // Error: Red, Bold, and no "Error:" prefix
-            actionText.innerText = result.message;
+            // Error: Red, Bold, with safe fallback message
+            actionText.innerText =
+              result.message || "Login failed. Please try again.";
             actionText.style.color = "#dc3545";
             actionText.style.fontWeight = "bold";
+            if (uLine) uLine.style.backgroundColor = "red";
+            if (pLine) pLine.style.backgroundColor = "red";
           }
         } catch (err) {
           // Server error: Red and Bold
