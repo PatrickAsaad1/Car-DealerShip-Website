@@ -523,7 +523,9 @@ body {
   color: #fff;
   font-size: 16px;
   box-sizing: border-box;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .car-search::placeholder {
@@ -901,7 +903,9 @@ body {
   height: 2px;
   background: #fff;
   border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
 }
 
 .Index-navbar.nav-open .nav-toggle-bar:nth-child(1) {

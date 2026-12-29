@@ -11,7 +11,12 @@
     <!-- Navbar -->
     <nav class="Index-navbar">
       <div class="logo-container">
-        <img src="../Assets/Logo.png" alt="AutoHub Logo" class="logo" draggable="false" />
+        <img
+          src="../Assets/Logo.png"
+          alt="AutoHub Logo"
+          class="logo"
+          draggable="false"
+        />
       </div>
 
       <div class="links">
@@ -34,14 +39,22 @@
       <div id="msgGate" class="admin-panel admin-gate">
         <h1 class="admin-title">My Messages</h1>
         <p id="msgGateText" class="admin-subtitle">Checking your account...</p>
-        <a href="Login.html" id="msgLoginLink" class="buy-btn" style="display: none">Log In</a>
+        <a
+          href="Login.html"
+          id="msgLoginLink"
+          class="buy-btn"
+          style="display: none"
+          >Log In</a
+        >
       </div>
 
       <div id="msgApp" style="display: none">
         <header class="admin-header">
           <div>
             <h1 class="admin-title">My Inquiries &amp; Chat</h1>
-            <p class="admin-subtitle">Chat directly with our dealers about your inquiries.</p>
+            <p class="admin-subtitle">
+              Chat directly with our dealers about your inquiries.
+            </p>
           </div>
           <a href="Buy-Browse.html" class="admin-btn-secondary">Browse Cars</a>
         </header>
@@ -115,7 +128,8 @@
 
         async function init() {
           if (!token) {
-            gateText.textContent = "Please log in to view your inquiries and chat with our team.";
+            gateText.textContent =
+              "Please log in to view your inquiries and chat with our team.";
             loginLink.style.display = "inline-block";
             return;
           }
@@ -140,7 +154,8 @@
             const result = await res.json().catch(() => ({}));
             renderList(Array.isArray(result.data) ? result.data : []);
           } catch {
-            gateText.textContent = "Server is not responding. Start the backend and reload.";
+            gateText.textContent =
+              "Server is not responding. Start the backend and reload.";
           }
         }
 
@@ -155,13 +170,18 @@
           items.forEach((inq, idx) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "thread-item" + (inq.id === activeId ? " active" : "");
-            const dateStr = inq.createdAt ? new Date(inq.createdAt).toLocaleDateString() : "";
+            btn.className =
+              "thread-item" + (inq.id === activeId ? " active" : "");
+            const dateStr = inq.createdAt
+              ? new Date(inq.createdAt).toLocaleDateString()
+              : "";
             const count = inq._count?.messages ?? 0;
             btn.innerHTML =
               `<strong>${escapeHtml(inq.carName)}</strong>` +
               `<small>${escapeHtml(inq.status)} · ${escapeHtml(dateStr)} · ${count} msg${count === 1 ? "" : "s"}</small>`;
-            btn.addEventListener("click", () => selectThread(inq.id, inq.carName, inq.status));
+            btn.addEventListener("click", () =>
+              selectThread(inq.id, inq.carName, inq.status),
+            );
             listEl.appendChild(btn);
 
             if (idx === 0 && !activeId) {
@@ -172,13 +192,18 @@
 
         async function loadMessages() {
           if (!activeId) return;
-          const res = await fetch(`${apiBase}/api/inquiries/${activeId}/messages`, {
-            headers: authHeaders(),
-          });
+          const res = await fetch(
+            `${apiBase}/api/inquiries/${activeId}/messages`,
+            {
+              headers: authHeaders(),
+            },
+          );
           if (!res.ok) return;
           const result = await res.json().catch(() => ({}));
           const inq = result.data?.inquiry;
-          const msgs = Array.isArray(result.data?.messages) ? result.data.messages : [];
+          const msgs = Array.isArray(result.data?.messages)
+            ? result.data.messages
+            : [];
 
           threadMessages.innerHTML = "";
 
@@ -200,8 +225,11 @@
             msgs.forEach((m) => {
               const bubble = document.createElement("div");
               const isMine = m.senderRole !== "admin";
-              bubble.className = "chat-bubble " + (isMine ? "outgoing" : "incoming");
-              const t = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
+              bubble.className =
+                "chat-bubble " + (isMine ? "outgoing" : "incoming");
+              const t = m.createdAt
+                ? new Date(m.createdAt).toLocaleString()
+                : "";
               bubble.innerHTML =
                 `<div class="chat-bubble-meta">${isMine ? "You" : escapeHtml(m.senderName) + " (Dealer)"} · ${escapeHtml(t)}</div>` +
                 `<div>${escapeHtml(m.text)}</div>`;
@@ -220,7 +248,10 @@
           threadStatus.textContent = `Status: ${status}`;
 
           listEl.querySelectorAll(".thread-item").forEach((el) => {
-            el.classList.toggle("active", el.querySelector("strong")?.textContent === carName);
+            el.classList.toggle(
+              "active",
+              el.querySelector("strong")?.textContent === carName,
+            );
           });
 
           loadMessages();
@@ -232,11 +263,14 @@
           e.preventDefault();
           const text = threadInput.value.trim();
           if (!text || !activeId) return;
-          const res = await fetch(`${apiBase}/api/inquiries/${activeId}/messages`, {
-            method: "POST",
-            headers: authHeaders(),
-            body: JSON.stringify({ text }),
-          });
+          const res = await fetch(
+            `${apiBase}/api/inquiries/${activeId}/messages`,
+            {
+              method: "POST",
+              headers: authHeaders(),
+              body: JSON.stringify({ text }),
+            },
+          );
           if (res.ok) {
             threadInput.value = "";
             await loadMessages();

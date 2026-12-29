@@ -256,7 +256,9 @@
                 />
               </div>
               <div class="admin-form-actions">
-                <button type="submit" class="admin-btn-danger">Ban Email</button>
+                <button type="submit" class="admin-btn-danger">
+                  Ban Email
+                </button>
               </div>
             </form>
           </div>
@@ -521,7 +523,9 @@
         });
 
         async function loadUsers() {
-          const res = await fetch(`${apiBase}/api/admin/users`, { headers: authHeaders() });
+          const res = await fetch(`${apiBase}/api/admin/users`, {
+            headers: authHeaders(),
+          });
           if (!res.ok) return;
           const result = await res.json().catch(() => ({}));
           const users = Array.isArray(result.data) ? result.data : [];
@@ -562,7 +566,9 @@
         }
 
         async function loadBannedEmails() {
-          const res = await fetch(`${apiBase}/api/admin/banned-emails`, { headers: authHeaders() });
+          const res = await fetch(`${apiBase}/api/admin/banned-emails`, {
+            headers: authHeaders(),
+          });
           if (!res.ok) return;
           const result = await res.json().catch(() => ({}));
           const list = Array.isArray(result.data) ? result.data : [];
@@ -578,7 +584,9 @@
           empty.style.display = "none";
 
           list.forEach((b) => {
-            const dateStr = b.createdAt ? new Date(b.createdAt).toLocaleString() : "";
+            const dateStr = b.createdAt
+              ? new Date(b.createdAt).toLocaleString()
+              : "";
             const tr = document.createElement("tr");
             tr.innerHTML =
               `<td><strong>${escapeHtml(b.email)}</strong></td>` +
@@ -592,58 +600,109 @@
         }
 
         // Ban email form
-        document.getElementById("banEmailForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = document.getElementById("banEmailInput").value.trim();
-          const reason = document.getElementById("banReasonInput").value.trim();
-          if (!email) return;
+        document
+          .getElementById("banEmailForm")
+          .addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("banEmailInput").value.trim();
+            const reason = document
+              .getElementById("banReasonInput")
+              .value.trim();
+            if (!email) return;
 
-          const res = await fetch(`${apiBase}/api/admin/ban-email`, {
-            method: "POST",
-            headers: authHeaders(),
-            body: JSON.stringify({ email, reason }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok) {
-            showAlert(data.message || `${email} has been banned.`, false);
-            document.getElementById("banEmailForm").reset();
-            await refreshAll();
-          } else {
-            showAlert(data.message || "Failed to ban email.", true);
-          }
-        });
-
-        // Accounts table actions (Ban / Unban / Delete)
-        document.getElementById("usersTableBody").addEventListener("click", async (e) => {
-          const banBtn = e.target.closest("[data-ban-email]");
-          const unbanBtn = e.target.closest("[data-unban-email]");
-          const delBtn = e.target.closest("[data-del-user]");
-
-          if (banBtn) {
-            const email = banBtn.dataset.banEmail;
-            const reason = prompt(`Optional ban reason for ${email}:`, "");
-            if (reason === null) return;
             const res = await fetch(`${apiBase}/api/admin/ban-email`, {
               method: "POST",
               headers: authHeaders(),
-              body: JSON.stringify({ email, reason: reason.trim() }),
+              body: JSON.stringify({ email, reason }),
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok) {
-              showAlert(data.message || `${email} banned.`, false);
+              showAlert(data.message || `${email} has been banned.`, false);
+              document.getElementById("banEmailForm").reset();
               await refreshAll();
             } else {
               showAlert(data.message || "Failed to ban email.", true);
             }
-            return;
-          }
+          });
 
-          if (unbanBtn) {
+        // Accounts table actions (Ban / Unban / Delete)
+        document
+          .getElementById("usersTableBody")
+          .addEventListener("click", async (e) => {
+            const banBtn = e.target.closest("[data-ban-email]");
+            const unbanBtn = e.target.closest("[data-unban-email]");
+            const delBtn = e.target.closest("[data-del-user]");
+
+            if (banBtn) {
+              const email = banBtn.dataset.banEmail;
+              const reason = prompt(`Optional ban reason for ${email}:`, "");
+              if (reason === null) return;
+              const res = await fetch(`${apiBase}/api/admin/ban-email`, {
+                method: "POST",
+                headers: authHeaders(),
+                body: JSON.stringify({ email, reason: reason.trim() }),
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.ok) {
+                showAlert(data.message || `${email} banned.`, false);
+                await refreshAll();
+              } else {
+                showAlert(data.message || "Failed to ban email.", true);
+              }
+              return;
+            }
+
+            if (unbanBtn) {
+              const email = unbanBtn.dataset.unbanEmail;
+              const res = await fetch(
+                `${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`,
+                {
+                  method: "DELETE",
+                  headers: authHeaders(),
+                },
+              );
+              const data = await res.json().catch(() => ({}));
+              if (res.ok) {
+                showAlert(data.message || `${email} unbanned.`, false);
+                await refreshAll();
+              } else {
+                showAlert(data.message || "Failed to unban email.", true);
+              }
+              return;
+            }
+
+            if (delBtn) {
+              const id = delBtn.dataset.delUser;
+              const email = delBtn.dataset.delUserEmail;
+              if (!confirm(`Permanently delete account ${email}?`)) return;
+              const res = await fetch(`${apiBase}/api/admin/users/${id}`, {
+                method: "DELETE",
+                headers: authHeaders(),
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.ok) {
+                showAlert("Account deleted.", false);
+                await refreshAll();
+              } else {
+                showAlert(data.message || "Failed to delete account.", true);
+              }
+            }
+          });
+
+        // Banned emails table Unban action
+        document
+          .getElementById("bannedTableBody")
+          .addEventListener("click", async (e) => {
+            const unbanBtn = e.target.closest("[data-unban-email]");
+            if (!unbanBtn) return;
             const email = unbanBtn.dataset.unbanEmail;
-            const res = await fetch(`${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`, {
-              method: "DELETE",
-              headers: authHeaders(),
-            });
+            const res = await fetch(
+              `${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`,
+              {
+                method: "DELETE",
+                headers: authHeaders(),
+              },
+            );
             const data = await res.json().catch(() => ({}));
             if (res.ok) {
               showAlert(data.message || `${email} unbanned.`, false);
@@ -651,44 +710,7 @@
             } else {
               showAlert(data.message || "Failed to unban email.", true);
             }
-            return;
-          }
-
-          if (delBtn) {
-            const id = delBtn.dataset.delUser;
-            const email = delBtn.dataset.delUserEmail;
-            if (!confirm(`Permanently delete account ${email}?`)) return;
-            const res = await fetch(`${apiBase}/api/admin/users/${id}`, {
-              method: "DELETE",
-              headers: authHeaders(),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok) {
-              showAlert("Account deleted.", false);
-              await refreshAll();
-            } else {
-              showAlert(data.message || "Failed to delete account.", true);
-            }
-          }
-        });
-
-        // Banned emails table Unban action
-        document.getElementById("bannedTableBody").addEventListener("click", async (e) => {
-          const unbanBtn = e.target.closest("[data-unban-email]");
-          if (!unbanBtn) return;
-          const email = unbanBtn.dataset.unbanEmail;
-          const res = await fetch(`${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`, {
-            method: "DELETE",
-            headers: authHeaders(),
           });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok) {
-            showAlert(data.message || `${email} unbanned.`, false);
-            await refreshAll();
-          } else {
-            showAlert(data.message || "Failed to unban email.", true);
-          }
-        });
 
         // Car form submit (create / update)
         const carForm = document.getElementById("carForm");

@@ -45,6 +45,7 @@
 
 - [Overview](#-overview)
 - [Features](#-features)
+- [Security](#-security)
 - [Project Structure](#-project-structure)
 - [API Endpoints](#-api-endpoints)
 - [Getting Started](#-getting-started)
@@ -73,10 +74,31 @@ The same Express server on port **`5000`** serves both the static website (`/Tem
 | 🔑 **OTP Password Reset** | Cryptographically random, hashed, expiring 6-digit OTPs with 5-attempt lockout & optional SMTP email |
 | 💬 **Inquiry Chat System** | Inquiries go directly to the Admin Panel with built-in chat between the admin and the sender's account (`Messages.html`) |
 | 🛠️ **Admin Dashboard** | Role-protected `Admin.html` to view stats, add/edit/delete cars, manage inquiries & chat, and manage accounts |
-| 🚫 **Account & Email Bans** | View registered accounts, delete accounts, and ban/unban emails (blocks both signup and login) |
+| 🚫 **Account & Email Bans** | View registered accounts, delete accounts, and ban/unban emails (immediately revokes active sessions and blocks signup/login) |
+| 🛡️ **Hardened Security** | Rate limiting, Helmet CSP & headers, CORS allowlist, HS256 JWT pinning, bcrypt (12 rounds), single-use reset tokens, XSS & URL sanitization |
 | 📱 **All-Device Responsive UI** | Hamburger mobile navbar, fluid typography (`clamp()`), `100dvh`, touch-friendly inputs, and iOS Safari fixes |
 | 👁️ **Password Visibility Toggle** | Eye icon toggle on all password fields + dark-friendly Chrome autofill styling |
 | 🚦 **Live Inline Feedback** | Color-coded input underlines and inline status messages across every form |
+
+---
+
+## 🛡️ Security
+
+AutoHub includes defense-in-depth protections across both the backend API and the frontend:
+
+- **Rate limiting** (`security.middleware.ts`): In-memory sliding-window limiters on API routes (`120/min`), login/register (`15/15m`), OTP & password reset (`8/15m`), inquiries (`10/15m`), and chat messages (`30/min`).
+- **HTTP security headers & CORS** (`app.ts`): Disabled `X-Powered-By`, Helmet with Content Security Policy (CSP), `frameguard: deny`, `strict-origin-when-cross-origin` referrer policy, `crossOriginResourcePolicy: same-site`, HSTS in production, and an explicit `CORS_ORIGINS` allowlist.
+- **JWT & session hardening** (`auth.middleware.ts`, `auth.service.ts`):
+  - Pinned to `HS256` on both signing and verification.
+  - Ephemeral random secret in dev if unset; enforces a 32+ character `JWT_SECRET` in production.
+  - `password_reset` tokens are blocked from session endpoints.
+  - Every authenticated request checks the database so **banned or deleted accounts lose access immediately** and always use their live `role`.
+- **Password & OTP protection**: `bcrypt` cost factor `12`, dummy password hash compare on unknown login accounts to reduce timing enumeration, 6-digit hashed expiring OTPs with 5-attempt lockout, and **single-use** reset tokens bound to a fingerprint of the user's current password hash.
+- **Email safety** (`email.service.ts`): HTML-escapes usernames and OTPs inside reset emails and suppresses raw OTP terminal logs when `NODE_ENV=production`.
+- **Input & request hardening**: Strict Zod validation (username character/length rules, safe relative or `http/https` URLs blocking `javascript:`/`data:`/`//`, UUID validation on `:id` routes, safe `decodeURIComponent` handling), `100kb` body limits, `dotfiles: "deny"` on static hosting, and a global error handler that never leaks stack traces.
+- **Frontend XSS hygiene**: Escapes backend error messages before rendering HTML, sanitizes dynamic car `imageUrl`/`detailUrl` links, uses `textContent` for login messages, and clears revoked/expired tokens from `localStorage`.
+
+> **Production reminder:** Deploy behind HTTPS, set `NODE_ENV=production`, configure `CORS_ORIGINS` and SMTP credentials, and consider enabling `app.set("trust proxy", 1)` when behind a reverse proxy.
 
 ---
 
@@ -111,7 +133,7 @@ Car-DealerShip-Website/
 │       ├── server.ts           # Server bootstrap (default port 5000)
 │       ├── config/prisma.ts    # Prisma client instance
 │       ├── controllers/        # Auth, car, inquiry, and admin user controllers
-│       ├── middlewares/        # JWT auth, optional auth, and admin role guards
+│       ├── middlewares/        # JWT auth, optional auth, admin guard, rate limiters & UUID validation
 │       ├── repositories/       # User database queries
 │       ├── routes/             # /api/auth, /api/cars, /api/inquiries, /api/admin
 │       ├── services/           # Auth/OTP business logic & Nodemailer SMTP service
@@ -203,12 +225,15 @@ Create `auth-system/.env`:
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/auth_system"
-JWT_SECRET="your-strong-secret-key"
+JWT_SECRET="your-strong-secret-key-at-least-32-chars"
 PORT=5000
 NODE_ENV=development
 
+# Comma-separated allowed browser origins (required in production)
+CORS_ORIGINS=http://localhost:5000,http://localhost:5500
+
 # Optional: SMTP settings for real OTP reset emails
-# (If omitted, 6-digit OTP codes print in the backend terminal)
+# (In development, OTP codes print in the terminal if omitted; suppressed in production)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your-email@gmail.com

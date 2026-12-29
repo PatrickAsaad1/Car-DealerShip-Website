@@ -217,13 +217,15 @@ function validateLogin() {
   }
 
   if (Username === "") {
-    document.getElementById("action").textContent = "Please Enter Your Username";
+    document.getElementById("action").textContent =
+      "Please Enter Your Username";
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
 
   if (Password === "") {
-    document.getElementById("action").textContent = "Please Enter Your Password";
+    document.getElementById("action").textContent =
+      "Please Enter Your Password";
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
@@ -342,10 +344,7 @@ async function validateSignup(event) {
   }
 
   if (Password.length < 8) {
-    setActionMessage(
-      "Password Must Be At Least 8 Characters Long",
-      "#dc3545",
-    );
+    setActionMessage("Password Must Be At Least 8 Characters Long", "#dc3545");
     if (Pline) Pline.style.backgroundColor = "red";
     return;
   }
@@ -387,10 +386,7 @@ async function validateSignup(event) {
   }
 
   if (Username.length < 3) {
-    setActionMessage(
-      "Username Must Be At Least 3 Characters Long",
-      "#dc3545",
-    );
+    setActionMessage("Username Must Be At Least 3 Characters Long", "#dc3545");
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
@@ -470,7 +466,10 @@ async function validateSendOTP() {
   }
 
   if (Username.length >= 32) {
-    setActionMessage("Username Must Be Less Than 32 Characters Long", "#dc3545");
+    setActionMessage(
+      "Username Must Be Less Than 32 Characters Long",
+      "#dc3545",
+    );
     if (Uline) Uline.style.backgroundColor = "red";
     return;
   }
@@ -483,19 +482,19 @@ async function validateSendOTP() {
 
   try {
     setActionMessage("Sending OTP code...");
-    const response = await fetch(`${getApiBaseUrl()}/api/auth/forgot-password`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: Email, username: Username }),
-    });
+    const response = await fetch(
+      `${getApiBaseUrl()}/api/auth/forgot-password`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: Email, username: Username }),
+      },
+    );
     const data = await response.json().catch(() => ({}));
 
     if (response.ok) {
       sessionStorage.setItem("resetEmail", Email.toLowerCase());
-      setActionMessage(
-        data.message || "Code sent! Redirecting...",
-        "#28a745",
-      );
+      setActionMessage(data.message || "Code sent! Redirecting...", "#28a745");
       if (Uline) Uline.style.backgroundColor = "green";
       if (Eline) Eline.style.backgroundColor = "green";
 
@@ -636,7 +635,10 @@ async function validateChangePass() {
   }
 
   if (newPassword.length >= 64) {
-    setActionMessage("Password Must Be Less Than 64 Characters Long", "#dc3545");
+    setActionMessage(
+      "Password Must Be Less Than 64 Characters Long",
+      "#dc3545",
+    );
     lines.forEach(function (line) {
       line.style.backgroundColor = "red";
     });
@@ -666,10 +668,7 @@ async function validateChangePass() {
         window.location.href = "Login.html";
       }, 1400);
     } else {
-      setActionMessage(
-        data.message || "Failed to update password.",
-        "#dc3545",
-      );
+      setActionMessage(data.message || "Failed to update password.", "#dc3545");
       lines.forEach(function (line) {
         line.style.backgroundColor = "red";
       });
@@ -843,7 +842,9 @@ function getDealerCarName(form) {
       return match[1].trim();
     }
   }
-  return document.title.replace(/^Contact Dealer\s*-?\s*/i, "").trim() || "Vehicle";
+  return (
+    document.title.replace(/^Contact Dealer\s*-?\s*/i, "").trim() || "Vehicle"
+  );
 }
 
 function showDealerStatus(form, html, isError) {
