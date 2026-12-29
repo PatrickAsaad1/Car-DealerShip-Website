@@ -59,3 +59,46 @@ export const authMiddleware = (req: AuthRequest, res: Response, next: NextFuncti
     });
   }
 };
+
+export const optionalAuthMiddleware = (
+  req: AuthRequest,
+  _res: Response,
+  next: NextFunction,
+) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return next();
+  }
+  const token = authHeader.split(" ")[1];
+  if (!token) {
+    return next();
+  }
+  try {
+    req.user = jwt.verify(token, getJwtSecret()) as AuthTokenPayload;
+  } catch {
+    // Ignore invalid/expired token for optional auth
+  }
+  next();
+};
+
+export const requireAdmin = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Authentication required.",
+    });
+  }
+
+  if (req.user.role?.toLowerCase() !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Admin access required.",
+    });
+  }
+
+  next();
+};

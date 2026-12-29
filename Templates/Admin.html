@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — AutoHub</title>
+    <link rel="stylesheet" href="../Style/Style.css" />
+  </head>
+
+  <body class="browse-page">
+    <!-- Navbar -->
+    <nav class="Index-navbar">
+      <div class="logo-container">
+        <img
+          src="../Assets/Logo.png"
+          alt="AutoHub Logo"
+          class="logo"
+          draggable="false"
+        />
+      </div>
+
+      <div class="links">
+        <a href="index.html" class="nav-link">Home</a>
+
+        <span id="guest-links">
+          <a href="Login.html" class="nav-link">Login</a>
+          <a href="Signup.html" class="nav-link">Register</a>
+        </span>
+
+        <a href="About-us.html" class="nav-link">About Us</a>
+        <a href="Contact-Us.html" class="nav-link">Contact Us</a>
+        <a href="Buy-Browse.html" class="nav-link">Buy/Browse</a>
+
+        <button id="signOutBtn" style="display: none">Sign Out</button>
+      </div>
+    </nav>
+
+    <main class="admin-wrapper">
+      <div id="adminGate" class="admin-panel admin-gate">
+        <h1 class="admin-title">Admin Dashboard</h1>
+        <p id="adminGateMsg" class="admin-subtitle">
+          Verifying admin access...
+        </p>
+        <a
+          href="Login.html"
+          id="adminLoginLink"
+          class="buy-btn"
+          style="display: none"
+          >Go to Login</a
+        >
+      </div>
+
+      <div id="adminApp" style="display: none">
+        <header class="admin-header">
+          <div>
+            <h1 class="admin-title">Admin Dashboard</h1>
+            <p class="admin-subtitle">
+              Manage vehicles and review customer inquiries.
+            </p>
+          </div>
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-tab="cars">
+              Cars
+            </button>
+            <button type="button" class="admin-tab" data-tab="inquiries">
+              Inquiries
+            </button>
+            <button type="button" class="admin-tab" data-tab="accounts">
+              Accounts
+            </button>
+          </div>
+        </header>
+
+        <section class="admin-stats">
+          <div class="admin-stat-card">
+            <span>Total Cars</span>
+            <strong id="statCars">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Total Inquiries</span>
+            <strong id="statInquiries">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>New Inquiries</span>
+            <strong id="statNewInquiries">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Registered Users</span>
+            <strong id="statUsers">0</strong>
+          </div>
+        </section>
+
+        <div id="adminAlert" class="admin-alert" style="display: none"></div>
+
+        <!-- Cars Management Section -->
+        <section id="tab-cars" class="admin-section">
+          <div class="admin-panel">
+            <h2 id="carFormTitle">Add New Car</h2>
+            <form id="carForm" class="admin-form">
+              <input type="hidden" id="carId" />
+              <div class="admin-form-grid">
+                <input
+                  type="text"
+                  id="carName"
+                  class="dealer-input"
+                  placeholder="Car Name (e.g. Porsche GT3 RS)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carSubtitle"
+                  class="dealer-input"
+                  placeholder="Short Tagline"
+                  required
+                />
+                <input
+                  type="number"
+                  id="carPrice"
+                  class="dealer-input"
+                  placeholder="Price (USD)"
+                  min="1"
+                  required
+                />
+                <input
+                  type="number"
+                  id="carYear"
+                  class="dealer-input"
+                  placeholder="Year (e.g. 2025)"
+                  min="1900"
+                  max="2030"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carEngine"
+                  class="dealer-input"
+                  placeholder="Engine (e.g. 4.0L Flat-6)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carTransmission"
+                  class="dealer-input"
+                  placeholder="Transmission"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carHorsepower"
+                  class="dealer-input"
+                  placeholder="Horsepower (e.g. 518 HP)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carDriveType"
+                  class="dealer-input"
+                  placeholder="Drive Type (e.g. RWD / AWD)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carAcceleration"
+                  class="dealer-input"
+                  placeholder="0-100 km/h (e.g. 3.2 Seconds)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carImageUrl"
+                  class="dealer-input"
+                  placeholder="Image URL (e.g. ../Assets/cars/...)"
+                  required
+                />
+                <input
+                  type="text"
+                  id="carDetailUrl"
+                  class="dealer-input"
+                  placeholder="Detail Page URL (optional)"
+                />
+              </div>
+              <textarea
+                id="carDescription"
+                class="dealer-message"
+                rows="3"
+                placeholder="Full vehicle description..."
+                required
+              ></textarea>
+              <div class="admin-form-actions">
+                <button type="submit" class="buy-btn" id="carSubmitBtn">
+                  Add Car
+                </button>
+                <button
+                  type="button"
+                  class="admin-btn-secondary"
+                  id="carCancelEdit"
+                  style="display: none"
+                >
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel">
+            <h2>Inventory (Database Cars)</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Car</th>
+                    <th>Price</th>
+                    <th>Year</th>
+                    <th>Power</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="carsTableBody"></tbody>
+              </table>
+            </div>
+            <p id="carsEmptyMsg" class="admin-empty" style="display: none">
+              No database cars added yet. Add your first car above!
+            </p>
+          </div>
+        </section>
+
+        <!-- Inquiries Management Section -->
+        <section id="tab-inquiries" class="admin-section" style="display: none">
+          <div class="admin-panel">
+            <h2>Dealer Inquiries</h2>
+            <div id="inquiriesList" class="admin-inquiries-list"></div>
+            <p id="inquiriesEmptyMsg" class="admin-empty" style="display: none">
+              No customer inquiries yet.
+            </p>
+          </div>
+        </section>
+
+        <!-- Accounts & Bans Management Section -->
+        <section id="tab-accounts" class="admin-section" style="display: none">
+          <div class="admin-panel">
+            <h2>Ban an Email</h2>
+            <form id="banEmailForm" class="admin-form">
+              <div class="admin-form-grid">
+                <input
+                  type="email"
+                  id="banEmailInput"
+                  class="dealer-input"
+                  placeholder="Email address to ban"
+                  required
+                />
+                <input
+                  type="text"
+                  id="banReasonInput"
+                  class="dealer-input"
+                  placeholder="Reason (optional)"
+                />
+              </div>
+              <div class="admin-form-actions">
+                <button type="submit" class="admin-btn-danger">Ban Email</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel">
+            <h2>Registered Accounts</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+            <p id="usersEmptyMsg" class="admin-empty" style="display: none">
+              No accounts found.
+            </p>
+          </div>
+
+          <div class="admin-panel">
+            <h2>Banned Emails</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Reason</th>
+                    <th>Banned At</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bannedTableBody"></tbody>
+              </table>
+            </div>
+            <p id="bannedEmptyMsg" class="admin-empty" style="display: none">
+              No banned emails.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Admin Inquiry Chat Modal -->
+    <div id="chatModal" class="chat-modal" style="display: none">
+      <div class="chat-modal-card">
+        <div class="chat-modal-header">
+          <div>
+            <h3 id="chatModalTitle">Inquiry Chat</h3>
+            <small id="chatModalSubtitle"></small>
+          </div>
+          <button type="button" id="chatCloseBtn" class="admin-btn-secondary">
+            Close
+          </button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-input-row">
+          <input
+            type="text"
+            id="chatInput"
+            class="dealer-input"
+            placeholder="Write a reply to the customer..."
+            required
+          />
+          <button type="submit" class="buy-btn">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../Script/Script.js"></script>
+    <script>
+      (function () {
+        const apiBase = getApiBaseUrl();
+        const token = localStorage.getItem("authToken");
+        const gate = document.getElementById("adminGate");
+        const gateMsg = document.getElementById("adminGateMsg");
+        const loginLink = document.getElementById("adminLoginLink");
+        const app = document.getElementById("adminApp");
+        const alertBox = document.getElementById("adminAlert");
+
+        let carsCache = [];
+        let currentAdminId = null;
+
+        function showAlert(msg, isError) {
+          alertBox.textContent = msg;
+          alertBox.className = "admin-alert" + (isError ? " error" : "");
+          alertBox.style.display = "block";
+          setTimeout(() => {
+            alertBox.style.display = "none";
+          }, 4000);
+        }
+
+        function authHeaders() {
+          return {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          };
+        }
+
+        async function verifyAdmin() {
+          if (!token) {
+            gateMsg.textContent =
+              "Please log in with an admin account to access this dashboard.";
+            loginLink.style.display = "inline-block";
+            return;
+          }
+
+          try {
+            const res = await fetch(`${apiBase}/api/auth/me`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await res.json().catch(() => ({}));
+
+            if (!res.ok || data?.user?.role?.toLowerCase() !== "admin") {
+              gateMsg.textContent =
+                "Access denied. Admin privileges are required.";
+              return;
+            }
+
+            currentAdminId = data.user.id || data.user.userId || null;
+            gate.style.display = "none";
+            app.style.display = "block";
+            await refreshAll();
+          } catch {
+            gateMsg.textContent =
+              "Server is not responding. Start the backend server and reload.";
+          }
+        }
+
+        async function refreshAll() {
+          await Promise.all([
+            loadStats(),
+            loadCars(),
+            loadInquiries(),
+            loadUsers(),
+            loadBannedEmails(),
+          ]);
+        }
+
+        async function loadStats() {
+          const res = await fetch(`${apiBase}/api/admin/stats`, {
+            headers: authHeaders(),
+          });
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          const s = result.data || {};
+          document.getElementById("statCars").textContent = s.cars ?? 0;
+          document.getElementById("statInquiries").textContent =
+            s.inquiries ?? 0;
+          document.getElementById("statNewInquiries").textContent =
+            s.newInquiries ?? 0;
+          document.getElementById("statUsers").textContent = s.users ?? 0;
+        }
+
+        async function loadCars() {
+          const res = await fetch(`${apiBase}/api/admin/cars`, {
+            headers: authHeaders(),
+          });
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          carsCache = Array.isArray(result.data) ? result.data : [];
+
+          const tbody = document.getElementById("carsTableBody");
+          const empty = document.getElementById("carsEmptyMsg");
+          tbody.innerHTML = "";
+
+          if (carsCache.length === 0) {
+            empty.style.display = "block";
+            return;
+          }
+          empty.style.display = "none";
+
+          carsCache.forEach((car) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML =
+              `<td><strong>${escapeHtml(car.name)}</strong><br><small>${escapeHtml(car.subtitle)}</small></td>` +
+              `<td>$${Number(car.price).toLocaleString("en-US")}</td>` +
+              `<td>${escapeHtml(car.year)}</td>` +
+              `<td>${escapeHtml(car.horsepower)}</td>` +
+              `<td class="admin-actions-cell">` +
+              `<button type="button" class="admin-btn-secondary" data-edit="${escapeHtml(car.id)}">Edit</button>` +
+              `<button type="button" class="admin-btn-danger" data-del-car="${escapeHtml(car.id)}">Delete</button>` +
+              `</td>`;
+            tbody.appendChild(tr);
+          });
+        }
+
+        async function loadInquiries() {
+          const res = await fetch(`${apiBase}/api/admin/inquiries`, {
+            headers: authHeaders(),
+          });
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          const inquiries = Array.isArray(result.data) ? result.data : [];
+
+          const list = document.getElementById("inquiriesList");
+          const empty = document.getElementById("inquiriesEmptyMsg");
+          list.innerHTML = "";
+
+          if (inquiries.length === 0) {
+            empty.style.display = "block";
+            return;
+          }
+          empty.style.display = "none";
+
+          inquiries.forEach((inq) => {
+            const card = document.createElement("div");
+            card.className = "admin-inquiry-card";
+            const dateStr = inq.createdAt
+              ? new Date(inq.createdAt).toLocaleString()
+              : "";
+            const msgCount = inq._count?.messages ?? 0;
+            const accountBadge = inq.user
+              ? `<span class="chat-badge">Account: ${escapeHtml(inq.user.username)}</span>`
+              : `<span class="chat-badge guest">Guest (not logged in)</span>`;
+            const chatBtn = inq.user
+              ? `<button type="button" class="admin-btn-chat" data-chat-id="${escapeHtml(inq.id)}" data-chat-car="${escapeHtml(inq.carName)}" data-chat-user="${escapeHtml(inq.user.username)}">Chat (${msgCount})</button>`
+              : ``;
+            card.innerHTML =
+              `<div class="admin-inquiry-head">` +
+              `<div><strong>${escapeHtml(inq.carName)}</strong> · <small>${escapeHtml(dateStr)}</small> ${accountBadge}</div>` +
+              `<div class="admin-actions-cell">` +
+              chatBtn +
+              `<select class="admin-status-select" data-status-id="${escapeHtml(inq.id)}">` +
+              `<option value="new"${inq.status === "new" ? " selected" : ""}>New</option>` +
+              `<option value="contacted"${inq.status === "contacted" ? " selected" : ""}>Contacted</option>` +
+              `<option value="closed"${inq.status === "closed" ? " selected" : ""}>Closed</option>` +
+              `</select>` +
+              `<button type="button" class="admin-btn-danger" data-del-inq="${escapeHtml(inq.id)}">Delete</button>` +
+              `</div>` +
+              `</div>` +
+              `<p><strong>${escapeHtml(inq.fullName)}</strong> · ${escapeHtml(inq.email)} · ${escapeHtml(inq.phone)}</p>` +
+              `<p class="admin-inquiry-msg">${escapeHtml(inq.message || "(No message provided)")}</p>`;
+            list.appendChild(card);
+          });
+        }
+
+        // Tabs
+        document.querySelectorAll(".admin-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".admin-tab")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const tab = btn.dataset.tab;
+            document.getElementById("tab-cars").style.display =
+              tab === "cars" ? "block" : "none";
+            document.getElementById("tab-inquiries").style.display =
+              tab === "inquiries" ? "block" : "none";
+            document.getElementById("tab-accounts").style.display =
+              tab === "accounts" ? "block" : "none";
+          });
+        });
+
+        async function loadUsers() {
+          const res = await fetch(`${apiBase}/api/admin/users`, { headers: authHeaders() });
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          const users = Array.isArray(result.data) ? result.data : [];
+
+          const tbody = document.getElementById("usersTableBody");
+          const empty = document.getElementById("usersEmptyMsg");
+          tbody.innerHTML = "";
+
+          if (users.length === 0) {
+            empty.style.display = "block";
+            return;
+          }
+          empty.style.display = "none";
+
+          users.forEach((u) => {
+            const isSelf = currentAdminId && u.id === currentAdminId;
+            const statusBadge = u.isBanned
+              ? `<span class="chat-badge banned">Banned</span>`
+              : `<span class="chat-badge">Active</span>`;
+            const banBtn = u.isBanned
+              ? `<button type="button" class="admin-btn-secondary" data-unban-email="${escapeHtml(u.email)}">Unban</button>`
+              : isSelf
+                ? ``
+                : `<button type="button" class="admin-btn-chat" data-ban-email="${escapeHtml(u.email)}">Ban</button>`;
+            const delBtn = isSelf
+              ? `<small>(You)</small>`
+              : `<button type="button" class="admin-btn-danger" data-del-user="${escapeHtml(u.id)}" data-del-user-email="${escapeHtml(u.email)}">Delete</button>`;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML =
+              `<td><strong>${escapeHtml(u.username)}</strong></td>` +
+              `<td>${escapeHtml(u.email)}</td>` +
+              `<td>${escapeHtml(u.role)}</td>` +
+              `<td>${statusBadge}</td>` +
+              `<td class="admin-actions-cell">${banBtn}${delBtn}</td>`;
+            tbody.appendChild(tr);
+          });
+        }
+
+        async function loadBannedEmails() {
+          const res = await fetch(`${apiBase}/api/admin/banned-emails`, { headers: authHeaders() });
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          const list = Array.isArray(result.data) ? result.data : [];
+
+          const tbody = document.getElementById("bannedTableBody");
+          const empty = document.getElementById("bannedEmptyMsg");
+          tbody.innerHTML = "";
+
+          if (list.length === 0) {
+            empty.style.display = "block";
+            return;
+          }
+          empty.style.display = "none";
+
+          list.forEach((b) => {
+            const dateStr = b.createdAt ? new Date(b.createdAt).toLocaleString() : "";
+            const tr = document.createElement("tr");
+            tr.innerHTML =
+              `<td><strong>${escapeHtml(b.email)}</strong></td>` +
+              `<td>${escapeHtml(b.reason || "—")}</td>` +
+              `<td><small>${escapeHtml(dateStr)}</small></td>` +
+              `<td class="admin-actions-cell">` +
+              `<button type="button" class="admin-btn-secondary" data-unban-email="${escapeHtml(b.email)}">Unban</button>` +
+              `</td>`;
+            tbody.appendChild(tr);
+          });
+        }
+
+        // Ban email form
+        document.getElementById("banEmailForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("banEmailInput").value.trim();
+          const reason = document.getElementById("banReasonInput").value.trim();
+          if (!email) return;
+
+          const res = await fetch(`${apiBase}/api/admin/ban-email`, {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ email, reason }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            showAlert(data.message || `${email} has been banned.`, false);
+            document.getElementById("banEmailForm").reset();
+            await refreshAll();
+          } else {
+            showAlert(data.message || "Failed to ban email.", true);
+          }
+        });
+
+        // Accounts table actions (Ban / Unban / Delete)
+        document.getElementById("usersTableBody").addEventListener("click", async (e) => {
+          const banBtn = e.target.closest("[data-ban-email]");
+          const unbanBtn = e.target.closest("[data-unban-email]");
+          const delBtn = e.target.closest("[data-del-user]");
+
+          if (banBtn) {
+            const email = banBtn.dataset.banEmail;
+            const reason = prompt(`Optional ban reason for ${email}:`, "");
+            if (reason === null) return;
+            const res = await fetch(`${apiBase}/api/admin/ban-email`, {
+              method: "POST",
+              headers: authHeaders(),
+              body: JSON.stringify({ email, reason: reason.trim() }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              showAlert(data.message || `${email} banned.`, false);
+              await refreshAll();
+            } else {
+              showAlert(data.message || "Failed to ban email.", true);
+            }
+            return;
+          }
+
+          if (unbanBtn) {
+            const email = unbanBtn.dataset.unbanEmail;
+            const res = await fetch(`${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`, {
+              method: "DELETE",
+              headers: authHeaders(),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              showAlert(data.message || `${email} unbanned.`, false);
+              await refreshAll();
+            } else {
+              showAlert(data.message || "Failed to unban email.", true);
+            }
+            return;
+          }
+
+          if (delBtn) {
+            const id = delBtn.dataset.delUser;
+            const email = delBtn.dataset.delUserEmail;
+            if (!confirm(`Permanently delete account ${email}?`)) return;
+            const res = await fetch(`${apiBase}/api/admin/users/${id}`, {
+              method: "DELETE",
+              headers: authHeaders(),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              showAlert("Account deleted.", false);
+              await refreshAll();
+            } else {
+              showAlert(data.message || "Failed to delete account.", true);
+            }
+          }
+        });
+
+        // Banned emails table Unban action
+        document.getElementById("bannedTableBody").addEventListener("click", async (e) => {
+          const unbanBtn = e.target.closest("[data-unban-email]");
+          if (!unbanBtn) return;
+          const email = unbanBtn.dataset.unbanEmail;
+          const res = await fetch(`${apiBase}/api/admin/ban-email/${encodeURIComponent(email)}`, {
+            method: "DELETE",
+            headers: authHeaders(),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            showAlert(data.message || `${email} unbanned.`, false);
+            await refreshAll();
+          } else {
+            showAlert(data.message || "Failed to unban email.", true);
+          }
+        });
+
+        // Car form submit (create / update)
+        const carForm = document.getElementById("carForm");
+        const carIdInput = document.getElementById("carId");
+        const carFormTitle = document.getElementById("carFormTitle");
+        const carSubmitBtn = document.getElementById("carSubmitBtn");
+        const carCancelEdit = document.getElementById("carCancelEdit");
+
+        function resetCarForm() {
+          carForm.reset();
+          carIdInput.value = "";
+          carFormTitle.textContent = "Add New Car";
+          carSubmitBtn.textContent = "Add Car";
+          carCancelEdit.style.display = "none";
+        }
+
+        carCancelEdit.addEventListener("click", resetCarForm);
+
+        carForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const payload = {
+            name: document.getElementById("carName").value.trim(),
+            subtitle: document.getElementById("carSubtitle").value.trim(),
+            price: Number(document.getElementById("carPrice").value),
+            year: Number(document.getElementById("carYear").value),
+            engine: document.getElementById("carEngine").value.trim(),
+            transmission: document
+              .getElementById("carTransmission")
+              .value.trim(),
+            horsepower: document.getElementById("carHorsepower").value.trim(),
+            driveType: document.getElementById("carDriveType").value.trim(),
+            acceleration: document
+              .getElementById("carAcceleration")
+              .value.trim(),
+            imageUrl: document.getElementById("carImageUrl").value.trim(),
+            detailUrl: document.getElementById("carDetailUrl").value.trim(),
+            description: document.getElementById("carDescription").value.trim(),
+          };
+
+          const editId = carIdInput.value;
+          const url = editId
+            ? `${apiBase}/api/admin/cars/${editId}`
+            : `${apiBase}/api/admin/cars`;
+          const method = editId ? "PUT" : "POST";
+
+          try {
+            const res = await fetch(url, {
+              method,
+              headers: authHeaders(),
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              showAlert(
+                editId
+                  ? "Car updated successfully."
+                  : "Car added successfully.",
+                false,
+              );
+              resetCarForm();
+              await refreshAll();
+            } else {
+              showAlert(data.message || "Failed to save car.", true);
+            }
+          } catch {
+            showAlert("Server error while saving car.", true);
+          }
+        });
+
+        // Edit & delete cars
+        document
+          .getElementById("carsTableBody")
+          .addEventListener("click", async (e) => {
+            const editBtn = e.target.closest("[data-edit]");
+            const delBtn = e.target.closest("[data-del-car]");
+
+            if (editBtn) {
+              const car = carsCache.find((c) => c.id === editBtn.dataset.edit);
+              if (!car) return;
+              carIdInput.value = car.id;
+              document.getElementById("carName").value = car.name;
+              document.getElementById("carSubtitle").value = car.subtitle;
+              document.getElementById("carPrice").value = car.price;
+              document.getElementById("carYear").value = car.year;
+              document.getElementById("carEngine").value = car.engine;
+              document.getElementById("carTransmission").value =
+                car.transmission;
+              document.getElementById("carHorsepower").value = car.horsepower;
+              document.getElementById("carDriveType").value = car.driveType;
+              document.getElementById("carAcceleration").value =
+                car.acceleration;
+              document.getElementById("carImageUrl").value = car.imageUrl;
+              document.getElementById("carDetailUrl").value =
+                car.detailUrl || "";
+              document.getElementById("carDescription").value = car.description;
+              carFormTitle.textContent = `Edit Car: ${car.name}`;
+              carSubmitBtn.textContent = "Save Changes";
+              carCancelEdit.style.display = "inline-block";
+              carForm.scrollIntoView({ behavior: "smooth" });
+            }
+
+            if (delBtn) {
+              if (!confirm("Delete this car?")) return;
+              const res = await fetch(
+                `${apiBase}/api/admin/cars/${delBtn.dataset.delCar}`,
+                {
+                  method: "DELETE",
+                  headers: authHeaders(),
+                },
+              );
+              if (res.ok) {
+                showAlert("Car deleted.", false);
+                await refreshAll();
+              } else {
+                showAlert("Failed to delete car.", true);
+              }
+            }
+          });
+
+        // Inquiry status & delete
+        const inqList = document.getElementById("inquiriesList");
+        inqList.addEventListener("change", async (e) => {
+          const select = e.target.closest("[data-status-id]");
+          if (!select) return;
+          const res = await fetch(
+            `${apiBase}/api/admin/inquiries/${select.dataset.statusId}`,
+            {
+              method: "PATCH",
+              headers: authHeaders(),
+              body: JSON.stringify({ status: select.value }),
+            },
+          );
+          if (res.ok) {
+            showAlert("Inquiry status updated.", false);
+            await loadStats();
+          } else {
+            showAlert("Failed to update status.", true);
+          }
+        });
+
+        // Admin chat modal logic
+        const chatModal = document.getElementById("chatModal");
+        const chatModalTitle = document.getElementById("chatModalTitle");
+        const chatModalSubtitle = document.getElementById("chatModalSubtitle");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const chatCloseBtn = document.getElementById("chatCloseBtn");
+        let activeChatId = null;
+        let chatPollTimer = null;
+
+        async function loadChatMessages() {
+          if (!activeChatId) return;
+          const res = await fetch(
+            `${apiBase}/api/inquiries/${activeChatId}/messages`,
+            {
+              headers: authHeaders(),
+            },
+          );
+          if (!res.ok) return;
+          const result = await res.json().catch(() => ({}));
+          const inq = result.data?.inquiry;
+          const msgs = Array.isArray(result.data?.messages)
+            ? result.data.messages
+            : [];
+
+          chatMessages.innerHTML = "";
+
+          if (inq && inq.message) {
+            const first = document.createElement("div");
+            first.className = "chat-bubble incoming";
+            first.innerHTML =
+              `<div class="chat-bubble-meta">${escapeHtml(inq.fullName)} · Initial inquiry</div>` +
+              `<div>${escapeHtml(inq.message)}</div>`;
+            chatMessages.appendChild(first);
+          }
+
+          if (msgs.length === 0 && (!inq || !inq.message)) {
+            const empty = document.createElement("p");
+            empty.className = "admin-empty";
+            empty.textContent =
+              "No messages yet. Start the conversation below!";
+            chatMessages.appendChild(empty);
+          } else {
+            msgs.forEach((m) => {
+              const bubble = document.createElement("div");
+              bubble.className =
+                "chat-bubble " +
+                (m.senderRole === "admin" ? "outgoing" : "incoming");
+              const t = m.createdAt
+                ? new Date(m.createdAt).toLocaleString()
+                : "";
+              bubble.innerHTML =
+                `<div class="chat-bubble-meta">${escapeHtml(m.senderName)}${m.senderRole === "admin" ? " (Admin)" : ""} · ${escapeHtml(t)}</div>` +
+                `<div>${escapeHtml(m.text)}</div>`;
+              chatMessages.appendChild(bubble);
+            });
+          }
+
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function openChat(id, carName, username) {
+          activeChatId = id;
+          chatModalTitle.textContent = carName;
+          chatModalSubtitle.textContent = `Chatting with @${username}`;
+          chatModal.style.display = "flex";
+          loadChatMessages();
+          if (chatPollTimer) clearInterval(chatPollTimer);
+          chatPollTimer = setInterval(loadChatMessages, 4000);
+        }
+
+        function closeChat() {
+          activeChatId = null;
+          chatModal.style.display = "none";
+          if (chatPollTimer) {
+            clearInterval(chatPollTimer);
+            chatPollTimer = null;
+          }
+          loadInquiries();
+        }
+
+        chatCloseBtn.addEventListener("click", closeChat);
+        chatModal.addEventListener("click", (e) => {
+          if (e.target === chatModal) closeChat();
+        });
+
+        chatForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text || !activeChatId) return;
+          const res = await fetch(
+            `${apiBase}/api/inquiries/${activeChatId}/messages`,
+            {
+              method: "POST",
+              headers: authHeaders(),
+              body: JSON.stringify({ text }),
+            },
+          );
+          if (res.ok) {
+            chatInput.value = "";
+            await loadChatMessages();
+            await loadStats();
+          } else {
+            showAlert("Failed to send reply.", true);
+          }
+        });
+
+        inqList.addEventListener("click", async (e) => {
+          const chatBtn = e.target.closest("[data-chat-id]");
+          if (chatBtn) {
+            openChat(
+              chatBtn.dataset.chatId,
+              chatBtn.dataset.chatCar,
+              chatBtn.dataset.chatUser,
+            );
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-del-inq]");
+          if (!delBtn) return;
+          if (!confirm("Delete this inquiry?")) return;
+          const res = await fetch(
+            `${apiBase}/api/admin/inquiries/${delBtn.dataset.delInq}`,
+            {
+              method: "DELETE",
+              headers: authHeaders(),
+            },
+          );
+          if (res.ok) {
+            showAlert("Inquiry deleted.", false);
+            await refreshAll();
+          } else {
+            showAlert("Failed to delete inquiry.", true);
+          }
+        });
+
+        verifyAdmin();
+      })();
+    </script>
+  </body>
+</html>

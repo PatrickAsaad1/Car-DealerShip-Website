@@ -6,6 +6,18 @@ export const findUserByEmail = async (email: string) => {
   });
 };
 
+export const findUserByEmailOrUsername = async (identifier: string) => {
+  const value = identifier.trim();
+  return prisma.user.findFirst({
+    where: {
+      OR: [
+        { email: { equals: value, mode: "insensitive" } },
+        { username: { equals: value, mode: "insensitive" } },
+      ],
+    },
+  });
+};
+
 export const createUser = async (data: {
   username: string;
   email: string;
@@ -22,4 +34,24 @@ export const createUser = async (data: {
       createdAt: true,
     },
   });
+};
+
+export const updateUserPassword = async (
+  email: string,
+  hashedPassword: string,
+) => {
+  return prisma.user.update({
+    where: { email },
+    data: { password: hashedPassword },
+    select: {
+      id: true,
+      username: true,
+      email: true,
+      role: true,
+    },
+  });
+};
+
+export const countUsers = async () => {
+  return prisma.user.count();
 };

@@ -13,11 +13,81 @@ enum Role {
 }
 
 model User {
-  id        String   @id @default(uuid())
+  id        String           @id @default(uuid())
   username  String
-  email     String   @unique
+  email     String           @unique
   password  String
-  role      String   @default("user")
+  role      String           @default("user")
+  inquiries Inquiry[]
+  messages  InquiryMessage[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model PasswordResetOtp {
+  id        String   @id @default(uuid())
+  email     String
+  otpHash   String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  attempts  Int      @default(0)
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model Car {
+  id           String   @id @default(uuid())
+  name         String
+  subtitle     String
+  price        Int
+  year         Int
+  engine       String
+  transmission String
+  horsepower   String
+  driveType    String
+  acceleration String
+  description  String
+  imageUrl     String
+  detailUrl    String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Inquiry {
+  id        String           @id @default(uuid())
+  carName   String
+  fullName  String
+  email     String
+  phone     String
+  message   String           @default("")
+  status    String           @default("new")
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  messages  InquiryMessage[]
+  createdAt DateTime         @default(now())
+
+  @@index([status])
+  @@index([userId])
+}
+
+model InquiryMessage {
+  id         String   @id @default(uuid())
+  inquiryId  String
+  inquiry    Inquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  senderId   String
+  sender     User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  senderRole String
+  senderName String
+  text       String
+  createdAt  DateTime @default(now())
+
+  @@index([inquiryId])
+}
+
+model BannedEmail {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  reason    String   @default("")
+  createdAt DateTime @default(now())
 }

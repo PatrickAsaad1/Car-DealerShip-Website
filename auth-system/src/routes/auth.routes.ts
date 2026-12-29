@@ -7,6 +7,10 @@ const router = Router();
 // Public routes (no token required)
 router.post("/register", authController.register);
 router.post("/login", authController.login);
+router.post("/forgot-password", authController.forgotPassword);
+router.post("/send-otp", authController.forgotPassword);
+router.post("/verify-otp", authController.verifyOtp);
+router.post("/reset-password", authController.resetPassword);
 
 // Protected routes (token required)
 // Example: This route requires the user to be logged in

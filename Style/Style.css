@@ -1,10 +1,23 @@
 /* ===== GLOBAL RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 
 /* ===== BACKGROUND CLASSES ===== */
@@ -18,6 +31,7 @@ body {
   background-size: cover;
   background-position: center;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
 }
 
@@ -54,23 +68,25 @@ body {
 .sendOTP-box,
 .ChangePass-box {
   background-color: rgba(0, 0, 0, 0.85);
-  width: 380px;
+  width: min(380px, calc(100vw - 24px));
   padding: 30px 40px;
+  margin: 20px 12px;
   border-radius: 15px;
   backdrop-filter: blur(5px);
+  box-sizing: border-box;
 }
 
-/* Mobile responsive: form boxes take full width */
+/* Mobile responsive: form boxes take comfortable width */
 @media (max-width: 480px) {
   .login-box,
   .signup-box,
   .OTP-box,
   .sendOTP-box,
   .ChangePass-box {
-    width: calc(100vw - 20px);
+    width: calc(100vw - 24px);
     max-width: none;
-    padding: 20px;
-    margin: 10px;
+    padding: 22px 18px;
+    margin: 16px 12px;
   }
 }
 
@@ -133,6 +149,20 @@ body {
   transition: 0.6s;
   border: none;
   margin-top: 20px;
+}
+
+/* Keep dark transparent look when Chrome autofills inputs (so white eye icon stays visible) */
+.input-username:-webkit-autofill,
+.input-username:-webkit-autofill:hover,
+.input-username:-webkit-autofill:focus,
+.input-password:-webkit-autofill,
+.input-password:-webkit-autofill:hover,
+.input-password:-webkit-autofill:focus,
+.input-confpassword:-webkit-autofill,
+.input-email:-webkit-autofill {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95);
+  -webkit-box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.01) inset;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 /* ===== BUTTONS ===== */
@@ -354,16 +384,17 @@ body {
 
 .welcome-message {
   color: white;
-  font-size: 56px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
   font-weight: bold;
   font-style: italic;
   margin-bottom: 15px;
   text-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+  line-height: 1.15;
 }
 
 .welcome-subtitle {
   color: #ddd;
-  font-size: 22px;
+  font-size: clamp(1rem, 2.5vw, 1.375rem);
   font-weight: 400;
   max-width: 700px;
   margin: 0 auto;
@@ -454,7 +485,7 @@ body {
 
 .browse-title {
   color: white;
-  font-size: 48px;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-style: italic;
   margin: 0 0 25px;
   text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
@@ -832,12 +863,99 @@ body {
   background-attachment: fixed;
 }
 
+/* ===== HAMBURGER MENU TOGGLE ===== */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.Index-navbar.nav-open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.Index-navbar.nav-open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.Index-navbar.nav-open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ======================================== */
 /* ===== RESPONSIVE BREAKPOINTS ===== */
 /* ======================================== */
 
+/* Ultra-wide & large desktops */
+@media (min-width: 1440px) {
+  .browse-container {
+    max-width: 1420px;
+  }
+  .cars-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* Disable fixed backgrounds on touch devices / tablets (fixes iOS Safari zoom & jitter) */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .browse-page,
+  .Bmw-m4,
+  .Dodge-Demon,
+  .Porche-911,
+  .Audi-rs7,
+  .Dodge-challenger,
+  .Mercedes,
+  .Peugeot-208,
+  .Ford,
+  .Tesla-cybertruck,
+  .Hummer-EV,
+  .BMW-iX3,
+  .car-bg-huracan,
+  .car-bg-ferrari296,
+  .car-bg-mclaren720s,
+  .car-bg-gtr,
+  .car-bg-supra,
+  .car-bg-corvette,
+  .car-bg-g63,
+  .car-bg-rangerover,
+  .car-bg-vantage,
+  .car-bg-audir8 {
+    background-attachment: scroll;
+  }
+}
+
 /* Tablets & smaller laptops */
 @media (max-width: 1024px) {
+  .Index-navbar {
+    gap: 28px;
+  }
+  .links,
+  #guest-links {
+    gap: 20px;
+  }
+  .nav-link,
+  #signOutBtn {
+    font-size: 16px;
+  }
   .car-details-container {
     max-width: 95%;
   }
@@ -855,35 +973,83 @@ body {
   }
 }
 
-/* Smaller tablets / large phones */
-@media (max-width: 900px) {
+/* Smaller tablets / large phones: switch to compact hamburger menu */
+@media (max-width: 768px) {
   .Index-navbar {
-    gap: 25px;
+    justify-content: space-between;
+    height: 70px;
+    padding: 0 18px;
+    gap: 12px;
   }
-  .links,
-  #guest-links {
-    gap: 15px;
-  }
-  .nav-link,
-  #signOutBtn {
-    font-size: 15px;
-  }
-  .Index-navbar img {
+  .Index-navbar img,
+  .logo {
     width: 140px;
   }
-}
-
-/* Standard tablets */
-@media (max-width: 768px) {
-  .car-details-wrapper {
-    padding: 80px 15px 30px;
+  .nav-toggle {
+    display: flex;
+  }
+  .Index-navbar .links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(0, 0, 0, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 8px 0 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  }
+  .Index-navbar.nav-open .links {
+    display: flex;
+  }
+  .Index-navbar .links .nav-link,
+  .Index-navbar .links #signOutBtn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  #guest-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+  .hero-content,
+  .hero-content-index {
+    margin-top: 100px;
+    margin-bottom: 40px;
+  }
+  .browse-container {
+    padding: 96px 16px 32px;
+  }
+  .search-container {
+    position: static;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .car-search {
+    width: 100%;
+    font-size: 16px;
+  }
+  .car-details-wrapper,
+  .contact-dealer-wrapper {
+    padding: 92px 15px 30px;
   }
   .car-details-container {
     max-width: 100%;
     border-radius: 15px;
   }
   .car-image-wrapper {
-    height: 250px;
+    height: 240px;
   }
   .car-content {
     padding: 20px 22px;
@@ -912,73 +1078,61 @@ body {
   }
   .buy-btn {
     display: block;
-    text-align: center;
-    padding: 12px 20px;
-    font-size: 15px;
-  }
-}
-
-/* Small phones */
-@media (max-width: 700px) {
-  .Index-navbar {
-    flex-direction: column;
-    height: auto;
-    gap: 10px;
-    padding: 12px 15px;
-  }
-  .links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-  #guest-links {
-    gap: 12px;
-  }
-  .hero-content,
-  .hero-content-index {
-    margin-top: 180px;
-  }
-  .browse-container {
-    padding-top: 165px;
-  }
-  .search-container {
-    position: static;
     width: 100%;
-    border-radius: 20px;
-  }
-  .car-details-wrapper,
-  .contact-dealer-wrapper {
-    padding-top: 165px;
-  }
-  .browse-title {
-    font-size: 36px;
-  }
-}
-
-/* Extra small phones */
-@media (max-width: 600px) {
-  .hero-content {
-    margin-top: 190px;
-  }
-  .browse-container {
-    padding-top: 175px;
-  }
-  .car-details-wrapper,
-  .contact-dealer-wrapper {
-    padding-top: 175px;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 15px;
   }
 }
 
 /* Very small phones (<=480px) */
 @media (max-width: 480px) {
-  .car-details-wrapper {
-    padding: 190px 10px 20px;
+  .Index-navbar {
+    height: 64px;
+    padding: 0 14px;
+  }
+  .Index-navbar img,
+  .logo {
+    width: 125px;
+  }
+  .Index-navbar .links {
+    top: 64px;
+  }
+  .hero-content,
+  .hero-content-index {
+    margin-top: 86px;
+    padding: 16px;
+  }
+  .about-us-container,
+  .contact-us-container {
+    width: 94%;
+    padding: 20px 16px;
+  }
+  .browse-container {
+    padding: 84px 12px 28px;
+  }
+  .cars-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .search-btn {
+    width: 100%;
+  }
+  .car-details-wrapper,
+  .contact-dealer-wrapper {
+    padding: 82px 10px 24px;
   }
   .car-image-wrapper {
     height: 200px;
   }
   .car-content {
-    padding: 15px 18px;
+    padding: 16px;
   }
   .car-title {
     font-size: 22px;
@@ -1004,40 +1158,54 @@ body {
     font-size: 13px;
   }
   .buy-btn {
-    padding: 10px 15px;
+    padding: 12px 16px;
     font-size: 14px;
   }
-  .hero-content,
-  .hero-content-index {
-    margin-top: 200px;
+  /* Prevent iOS Safari zoom on input focus */
+  .input-username,
+  .input-password,
+  .input-confpassword,
+  .input-email,
+  .input-OTP,
+  .dealer-input,
+  .dealer-message,
+  .car-search {
+    font-size: 16px;
   }
-  .browse-container {
-    padding-top: 190px;
+  .login-title,
+  .signup-title,
+  .OTP-title,
+  .sendOTP-title,
+  .ChangePass-title {
+    font-size: 32px;
   }
-  .contact-dealer-wrapper {
-    padding-top: 190px;
+  .error-page h1 {
+    font-size: 4rem;
+  }
+  .error-page h2 {
+    font-size: 1.5rem;
   }
 }
 
 /* Landscape orientation on small screens (e.g., phones in landscape) */
-@media (max-width: 1280px) and (max-height: 600px) {
+@media (max-width: 1024px) and (max-height: 550px) {
   .search-container {
     position: static;
   }
   .car-image-wrapper {
-    height: 200px;
+    height: 190px;
   }
   .car-details-container {
     max-width: 750px;
   }
   .car-content {
-    padding: 20px 25px;
+    padding: 18px 22px;
   }
   .car-title {
-    font-size: 28px;
+    font-size: 26px;
   }
   .car-price {
-    font-size: 22px;
+    font-size: 21px;
   }
   .specs-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1054,7 +1222,16 @@ body {
   }
   .hero-content,
   .hero-content-index {
-    margin-top: 120px;
+    margin-top: 90px;
+    margin-bottom: 24px;
+  }
+  .background-login,
+  .background-signup,
+  .background-otp,
+  .background-sendotp,
+  .background-changepass {
+    align-items: flex-start;
+    padding: 16px 0;
   }
 }
 
@@ -1305,5 +1482,452 @@ body.Audi-rs7 {
 @media (prefers-reduced-motion: reduce) {
   .car-card.car-appear {
     animation: none;
+  }
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+.admin-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 20px 50px;
+  color: #fff;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-style: italic;
+}
+
+.admin-subtitle {
+  margin: 6px 0 0;
+  color: #ccc;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-tab {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-tab.active,
+.admin-tab:hover {
+  background: #ff4444;
+  border-color: #ff4444;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-stat-card {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-stat-card span {
+  color: #bbb;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-stat-card strong {
+  font-size: 28px;
+  color: #ff4444;
+}
+
+.admin-panel {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-panel h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.admin-gate {
+  text-align: center;
+  max-width: 520px;
+  margin: 40px auto;
+}
+
+.admin-gate .buy-btn {
+  margin-top: 20px;
+}
+
+.admin-alert {
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  background: rgba(40, 167, 69, 0.22);
+  border: 1px solid rgba(40, 167, 69, 0.6);
+  color: #d4f8dc;
+  font-weight: 600;
+}
+
+.admin-alert.error {
+  background: rgba(220, 53, 69, 0.22);
+  border-color: rgba(220, 53, 69, 0.6);
+  color: #ffd6d9;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-table th {
+  color: #ff4444;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.admin-table small {
+  color: #bbb;
+}
+
+.admin-actions-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-btn-secondary,
+.admin-btn-danger {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.admin-btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.admin-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.admin-btn-danger {
+  background: rgba(220, 53, 69, 0.85);
+  color: #fff;
+}
+
+.admin-btn-danger:hover {
+  background: #c82333;
+}
+
+.admin-inquiries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-inquiry-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.admin-inquiry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.admin-inquiry-msg {
+  color: #ddd;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.admin-status-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+}
+
+.admin-empty {
+  color: #bbb;
+  text-align: center;
+  padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .admin-wrapper {
+    padding: 90px 14px 36px;
+  }
+  .admin-panel {
+    padding: 18px;
+  }
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== INQUIRY CHAT & MESSAGES PAGE ===== */
+.chat-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid rgba(40, 167, 69, 0.5);
+  color: #b7f5c5;
+}
+
+.chat-badge.guest {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ccc;
+}
+
+.chat-badge.banned {
+  background: rgba(220, 53, 69, 0.22);
+  border-color: rgba(220, 53, 69, 0.6);
+  color: #ffb3ba;
+}
+
+.admin-btn-chat {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+  background: #ff4444;
+  color: #fff;
+}
+
+.admin-btn-chat:hover {
+  background: #cc0000;
+}
+
+.chat-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.chat-modal-card {
+  width: min(620px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+}
+
+.chat-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chat-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.chat-modal-header small {
+  color: #bbb;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  max-height: 48vh;
+  padding: 8px 4px;
+  margin-bottom: 14px;
+}
+
+.chat-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.chat-bubble.incoming {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.outgoing {
+  align-self: flex-end;
+  background: #ff4444;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-meta {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-input-row .dealer-input {
+  flex: 1;
+  margin: 0;
+}
+
+.chat-input-row .buy-btn {
+  width: auto;
+  padding: 12px 24px;
+  flex-shrink: 0;
+}
+
+.messages-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.messages-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thread-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: 0.2s;
+}
+
+.thread-item small {
+  color: #bbb;
+  text-transform: capitalize;
+}
+
+.thread-item.active,
+.thread-item:hover {
+  background: rgba(255, 68, 68, 0.2);
+  border-color: #ff4444;
+}
+
+@media (max-width: 768px) {
+  .messages-layout {
+    grid-template-columns: 1fr;
+  }
+  .chat-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chat-input-row .buy-btn {
+    width: 100%;
   }
 }

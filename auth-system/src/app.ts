@@ -5,7 +5,10 @@ import helmet from "helmet";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 
+import adminRoutes from "./routes/admin.routes";
 import authRoutes from "./routes/auth.routes";
+import carRoutes from "./routes/car.routes";
+import inquiryRoutes from "./routes/inquiry.routes";
 
 const app = express();
 const projectRoot = path.resolve(__dirname, "../..");
@@ -21,6 +24,9 @@ app.use(morgan("dev"));
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
+app.use("/api/cars", carRoutes);
+app.use("/api/inquiries", inquiryRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Health / root route
 app.get("/", (req, res) => {
