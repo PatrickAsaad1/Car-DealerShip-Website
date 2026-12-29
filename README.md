@@ -3,38 +3,39 @@
 <br />
 
 ```
- ██████╗ █████╗ ██████╗     ██████╗ ███████╗ █████╗ ██╗     ███████╗██████╗ ███████╗██╗  ██╗██╗██████╗
-██╔════╝██╔══██╗██╔══██╗    ██╔══██╗██╔════╝██╔══██╗██║     ██╔════╝██╔══██╗██╔════╝██║  ██║██║██╔══██╗
-██║     ███████║██████╔╝    ██║  ██║█████╗  ███████║██║     █████╗  ██████╔╝███████╗███████║██║██████╔╝
-██║     ██╔══██║██╔══██╗    ██║  ██║██╔══╝  ██╔══██║██║     ██╔══╝  ██╔══██╗╚════██║██╔══██║██║██╔═══╝
-╚██████╗██║  ██║██║  ██║    ██████╔╝███████╗██║  ██║███████╗███████╗██║  ██║███████║██║  ██║██║██║
- ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝╚═╝
+ █████╗ ██╗   ██╗████████╗ ██████╗ ██╗  ██╗██╗   ██╗██████╗
+██╔══██╗██║   ██║╚══██╔══╝██╔═══██╗██║  ██║██║   ██║██╔══██╗
+███████║██║   ██║   ██║   ██║   ██║███████║██║   ██║██████╔╝
+██╔══██║██║   ██║   ██║   ██║   ██║██╔══██║██║   ██║██╔══██╗
+██║  ██║╚██████╔╝   ██║   ╚██████╔╝██║  ██║╚██████╔╝██████╔╝
+╚═╝  ╚═╝ ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═════╝
 ```
 
-### **AUTH SYSTEM** — Premium Car Dealership Platform
+### **AutoHub** — Full-Stack Car Dealership Platform
 
 <br />
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Font Awesome](https://img.shields.io/badge/Font_Awesome-339AF0?style=for-the-badge&logo=fontawesome&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
 <br />
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![Pages](https://img.shields.io/badge/Pages-5-orange?style=for-the-badge)
 ![Responsive](https://img.shields.io/badge/Mobile_Ready-Yes-success?style=for-the-badge)
-![Client Side](https://img.shields.io/badge/Client_Side-100%25-blueviolet?style=for-the-badge)
-![Vanilla JS](https://img.shields.io/badge/Zero_Frameworks-Pure_Vanilla-yellow?style=for-the-badge)
+![Auth](https://img.shields.io/badge/Auth-JWT_+_bcrypt_+_OTP-blueviolet?style=for-the-badge)
 
 <br />
 
-> **A fully-featured, client-side authentication system for a premium car dealership web platform.**
-> Clean dark UI. Bulletproof validation. Seamless multi-page user flow.
+> **A full-stack car dealership web platform with real JWT authentication, OTP password recovery, vehicle browsing, an Admin Dashboard, account ban management, and built-in dealer–customer inquiry chat.**
 
-<br /> 
+<br />
 
 ---
 
@@ -45,9 +46,10 @@
 - [Overview](#-overview)
 - [Features](#-features)
 - [Project Structure](#-project-structure)
-- [Pages Breakdown](#-pages-breakdown)
-- [Validation Rules](#-validation-rules)
+- [API Endpoints](#-api-endpoints)
 - [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [Sharing with Friends (VS Code Port Forwarding)](#-sharing-with-friends-vs-code-port-forwarding)
 - [Responsive Design](#-responsive-design)
 - [License](#-license)
 
@@ -55,16 +57,9 @@
 
 ## 🔍 Overview
 
-The **Car Dealership Auth System** is a complete, production-style authentication UI built entirely with **HTML, CSS, and Vanilla JavaScript** — no frameworks, no dependencies, no bloat.
+**AutoHub** combines a sleek **dark glassmorphism frontend** (HTML, CSS, Vanilla JS) with a **TypeScript Express + Prisma + PostgreSQL backend** inside `auth-system/`.
 
-It covers the full user journey:
-
-- ✅ Account creation via **Sign Up**
-- ✅ Secure access via **Login**
-- ✅ Password recovery via **OTP verification**
-- ✅ Password reset via **Change Password**
-
-Every page shares a single, unified `style.css` and `auth.js` — keeping the codebase clean, modular, and scalable. The UI uses a **dark glassmorphism aesthetic** with full-bleed background imagery, perfectly fitting a high-end automotive brand.
+The same Express server on port **`5000`** serves both the static website (`/Templates`, `/Style`, `/Script`, `/Assets`) and all REST API routes (`/api/...`).
 
 ---
 
@@ -72,81 +67,93 @@ Every page shares a single, unified `style.css` and `auth.js` — keeping the co
 
 | Feature | Description |
 |---|---|
-| 🔐 **Full Auth Flow** | Login → Signup → OTP → Reset — every step covered |
-| 🧠 **Smart Validation** | Real-time client-side input validation with descriptive feedback |
-| 👁️ **Password Visibility Toggle** | Eye icon toggle on all password fields via Font Awesome |
-| 🎨 **Glassmorphism UI** | Dark semi-transparent cards with `backdrop-filter: blur()` |
-| 📱 **Fully Responsive** | Mobile-first breakpoints with `@media (max-width: 480px)` |
-| ⚡ **Zero Dependencies** | Pure HTML/CSS/JS — no React, no Vue, no jQuery |
-| 🔀 **Page Router** | Single `Check()` function auto-detects the current page and routes validation |
-| 🚦 **Visual Feedback** | Input underline turns red on error, green on success — instantly |
-| ⏱️ **Auto Redirect** | OTP success and Send OTP success auto-redirect after 2 seconds |
-| 🧩 **Shared Codebase** | One `auth.js` and one `style.css` power all 5 pages |
+| 🚗 **Browse & Search Cars** | 21 built-in showcase vehicles plus dynamic cars added from the Admin Panel, with live search |
+| 📄 **Car Detail & Inquiry Pages** | Dedicated spec pages and Contact Dealer forms for every car |
+| 🔐 **Real Authentication** | Register & log in using **email or username** (case-insensitive), backed by `bcrypt` + JWT |
+| 🔑 **OTP Password Reset** | Cryptographically random, hashed, expiring 6-digit OTPs with 5-attempt lockout & optional SMTP email |
+| 💬 **Inquiry Chat System** | Inquiries go directly to the Admin Panel with built-in chat between the admin and the sender's account (`Messages.html`) |
+| 🛠️ **Admin Dashboard** | Role-protected `Admin.html` to view stats, add/edit/delete cars, manage inquiries & chat, and manage accounts |
+| 🚫 **Account & Email Bans** | View registered accounts, delete accounts, and ban/unban emails (blocks both signup and login) |
+| 📱 **All-Device Responsive UI** | Hamburger mobile navbar, fluid typography (`clamp()`), `100dvh`, touch-friendly inputs, and iOS Safari fixes |
+| 👁️ **Password Visibility Toggle** | Eye icon toggle on all password fields + dark-friendly Chrome autofill styling |
+| 🚦 **Live Inline Feedback** | Color-coded input underlines and inline status messages across every form |
 
 ---
 
-## 📄 Pages Breakdown
+## 📁 Project Structure
 
-### 🔑 `Login.html`
-The main entry point. Users authenticate with their **Username** and **Password**.
-Includes a "Forgot Password?" link routing to `SendOTP.html` and a "Register" link to `Signup.html`.
+```text
+Car-DealerShip-Website/
+├── Assets/                     # Car images, logos, and background imagery
+├── Script/
+│   └── Script.js               # Shared frontend logic (nav, search, auth, OTP, dynamic cars, chat)
+├── Style/
+│   └── Style.css               # Unified dark glassmorphism & responsive styles
+├── Templates/                  # 54 HTML pages
+│   ├── index.html              # Home page
+│   ├── Buy-Browse.html         # Vehicle catalog + live search
+│   ├── About-us.html           # About page
+│   ├── Contact-Us.html         # Contact page
+│   ├── Login.html              # Login (email or username)
+│   ├── Signup.html             # Registration
+│   ├── SendOTP.html            # Password reset step 1
+│   ├── OTP.html                # Password reset step 2
+│   ├── ChangePass.html         # Password reset step 3
+│   ├── Messages.html           # Customer inquiry chat inbox
+│   ├── Admin.html              # Admin Dashboard (Cars, Inquiries, Accounts & Bans)
+│   ├── 404.html                # Error page
+│   └── *.html                  # Individual car detail & contact dealer pages
+├── auth-system/                # Backend (Node.js, Express 5, TypeScript, Prisma, PostgreSQL)
+│   ├── prisma/
+│   │   └── schema.prisma       # User, PasswordResetOtp, Car, Inquiry, InquiryMessage, BannedEmail
+│   └── src/
+│       ├── app.ts              # Express app, static hosting, API routes
+│       ├── server.ts           # Server bootstrap (default port 5000)
+│       ├── config/prisma.ts    # Prisma client instance
+│       ├── controllers/        # Auth, car, inquiry, and admin user controllers
+│       ├── middlewares/        # JWT auth, optional auth, and admin role guards
+│       ├── repositories/       # User database queries
+│       ├── routes/             # /api/auth, /api/cars, /api/inquiries, /api/admin
+│       ├── services/           # Auth/OTP business logic & Nodemailer SMTP service
+│       └── validators/         # Zod request schemas
+├── LICENSE
+└── README.md
+```
 
 ---
 
-### 📝 `Signup.html`
-New user registration form collecting **Email**, **Username**, and **Password**.
-Validates all three fields independently with contextual error messaging.
+## 🔌 API Endpoints
 
----
+### Auth (`/api/auth` & `/auth`)
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Public | Create account (blocked if email is banned) |
+| `POST` | `/api/auth/login` | Public | Log in with **email or username** + password |
+| `GET` | `/api/auth/me` | Bearer | Get current authenticated user & role |
+| `POST` | `/api/auth/forgot-password` | Public | Generate & send 6-digit reset OTP (alias: `/send-otp`) |
+| `POST` | `/api/auth/verify-otp` | Public | Verify OTP and issue short-lived `resetToken` |
+| `POST` | `/api/auth/reset-password` | Public | Reset password using verified `resetToken` |
 
-### 📨 `SendOTP.html`
-Password recovery step 1. Users submit their **Email** and **Username** to trigger an OTP.
-On success, auto-redirects to `OTP.html` after **2 seconds**.
+### Cars & Inquiries
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/cars` | Public | List all database-managed cars |
+| `POST` | `/api/inquiries` | Optional | Submit inquiry to Admin Panel (links account if logged in) |
+| `GET` | `/api/inquiries/mine` | Bearer | List inquiries submitted by the logged-in user |
+| `GET` | `/api/inquiries/:id/messages` | Bearer | Fetch chat messages (owner or admin only) |
+| `POST` | `/api/inquiries/:id/messages` | Bearer | Send a chat message (owner or admin only) |
 
----
-
-### 🔢 `OTP.html`
-Password recovery step 2. Users enter the **6-digit OTP code** sent to their email.
-On correct entry, auto-redirects to `ChangePass.html` after **2 seconds**.
-
----
-
-### 🔒 `ChangePass.html`
-Final step. Users enter and confirm their **new password**.
-Both fields are validated for match, length, and completeness before submission.
-
----
-
-## ✅ Validation Rules
-
-### Username
-| Rule | Value |
-|---|---|
-| Minimum length | 3 characters |
-| Maximum length | 31 characters |
-| Required | Yes |
-
-### Password
-| Rule | Value |
-|---|---|
-| Minimum length | 8 characters |
-| Maximum length | 63 characters |
-| Required | Yes |
-| Match check (ChangePass) | Must equal Confirm Password |
-
-### Email
-| Rule | Value |
-|---|---|
-| Must contain | `@` and `.` |
-| Required | Yes |
-
-### OTP Code
-| Rule | Value |
-|---|---|
-| Type | 6-digit numeric string |
-| Match | Must equal the issued OTP |
-
-> All validation errors update the `#action` paragraph and highlight the relevant input underline in **red**. On success, underlines turn **green**.
+### Admin (`/api/admin` — requires `role: "admin"`)
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/admin/stats` | Dashboard counts (users, cars, inquiries, new inquiries) |
+| `GET/POST/PUT/DELETE` | `/api/admin/cars` (`/:id`) | Full car inventory CRUD |
+| `GET/PATCH/DELETE` | `/api/admin/inquiries` (`/:id`) | List inquiries, update status (`new` / `contacted` / `closed`), delete |
+| `GET` | `/api/admin/users` | List registered accounts and ban status |
+| `DELETE` | `/api/admin/users/:id` | Delete an account (cannot delete yourself) |
+| `GET` | `/api/admin/banned-emails` | List all banned emails |
+| `POST` | `/api/admin/ban-email` | Ban an email with optional reason |
+| `DELETE` | `/api/admin/ban-email/:email` | Unban an email |
 
 ---
 
@@ -154,99 +161,92 @@ Both fields are validated for match, length, and completeness before submission.
 
 ### Prerequisites
 
-No build tools. No installs. Just a browser.
+- **Node.js** (v18+ recommended)
+- **PostgreSQL** running locally (or a hosted PostgreSQL URL)
 
-```
-✔ A modern browser (Chrome, Firefox, Edge, Safari)
-✔ A local server (recommended) — VS Code Live Server works perfectly
-✔ Your background images placed inside /Assets/
+### Setup
+
+1. **Install backend dependencies**
+   ```powershell
+   cd auth-system
+   npm install
+   ```
+
+2. **Configure `auth-system/.env`** (see [Environment Variables](#-environment-variables))
+
+3. **Push the Prisma schema & generate client**
+   ```powershell
+   npx prisma db push
+   npx prisma generate
+   ```
+
+4. **Build and start the server**
+   ```powershell
+   npm run build
+   npm start
+   ```
+
+5. **Open the site**
+   ```text
+   http://localhost:5000/Templates/index.html
+   ```
+
+> **Development mode:** run `npm run dev` inside `auth-system/` for auto-reloading TypeScript.
+
+> **Admin access:** register an account, then promote it in Prisma Studio (`npx prisma studio`) by changing its `role` from `"user"` to `"admin"`.
+
+---
+
+## 🔐 Environment Variables
+
+Create `auth-system/.env`:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/auth_system"
+JWT_SECRET="your-strong-secret-key"
+PORT=5000
+NODE_ENV=development
+
+# Optional: SMTP settings for real OTP reset emails
+# (If omitted, 6-digit OTP codes print in the backend terminal)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+SMTP_FROM=AutoHub <your-email@gmail.com>
 ```
 
-### Installation
+---
 
-**1. Clone the repository**
-```bash
-git clone https://github.com/your-username/Car-DealerShip-Website.git
-```
+## 🌐 Sharing with Friends (VS Code Port Forwarding)
 
-**2. Add your assets**
-```
-Place the following images in the /Assets/ folder:
-  - Cars.png
-  - SignUp_Background.png
-  - OTP.jpg
-  - SendOTP.jpeg
-```
+1. Keep **`npm start`** running inside `auth-system/`.
+2. In VS Code's **Ports** tab, forward port **`5000`** *(not `5500`)*.
+3. Right-click the forwarded port → **Port Visibility** → **Public**.
+4. Share:
+   ```text
+   https://<your-5000-tunnel-url>/Templates/index.html
+   ```
 
-**3. Launch**
-```
-Open Login.html with VS Code Live Server
-  → Right-click Login.html → "Open with Live Server"
-```
-
-> ⚠️ Opening HTML files directly via `file://` may cause CSS `@import` to not load in some browsers. Always use a local server.
+> Forwarding `5500` (Live Server) only serves static files, so API requests (`POST /api/...`) will return `405 Method Not Allowed`. Always share port **`5000`**.
 
 ---
 
 ## 📱 Responsive Design
 
-The layout is fully adaptive using a single CSS `@media` breakpoint:
-
-```css
-@media (max-width: 480px) {
-  /* All boxes scale to 90% width */
-  /* Font sizes reduce gracefully */
-  /* Buttons stretch to full width */
-  /* Eye icon repositions correctly */
-}
-```
-
-| Screen | Behavior |
+| Breakpoint | Behavior |
 |---|---|
-| **Desktop** (> 480px) | Fixed 380px card, centered on screen |
-| **Mobile** (≤ 480px) | 90% width card, compact padding, full-width buttons |
-
----
-
-## 🏗️ Architecture Notes
-
-```
-┌─────────────────────────────────────────────────────┐
-│                 DESIGN DECISIONS                    │
-├─────────────────────────────────────────────────────┤
-│                                                     │
-│  ① One stylesheet for all pages                    │
-│     → BEM-inspired class naming per page           │
-│     → Shared utility classes (line, action, etc.)  │
-│                                                     │
-│  ② One JS file for all pages                       │
-│     → getCurrentPage() detects the active page     │
-│     → Check() routes to the correct validator      │
-│     → setupPasswordToggles() auto-binds all eyes   │
-│                                                     │
-│  ③ Visual feedback over alerts                     │
-│     → No browser alert() calls                     │
-│     → Inline #action message + color-coded lines   │
-│                                                     │
-│  ④ Progressive redirect UX                         │
-│     → 2-second delay on success before redirect    │
-│     → User sees success state before leaving       │
-│                                                     │
-└─────────────────────────────────────────────────────┘
-```
+| **Large Desktop** (≥ 1440px) | Expanded browse grid and max-width container |
+| **Desktop / Laptop** (769px – 1439px) | Full top navbar, multi-column car grid, centered glass cards |
+| **Tablet & Mobile** (≤ 768px) | Compact hamburger navigation menu, scroll backgrounds (iOS-safe), 2-column specs |
+| **Small Phone** (≤ 480px) | Single-column car grid, stacked search bar, `16px` inputs (prevents iOS auto-zoom) |
+| **Short Landscape** | Adjusted padding so auth forms and car details stay scrollable and unclipped |
 
 ---
 
 ## 📜 License
 
-```
-MIT License — Copyright (c) 2024 Patrick
-
-Permission is granted to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies of this software freely.
-
-Full license text in the LICENSE file.
-```
+MIT License — Copyright (c) Patrick. See [LICENSE](LICENSE) for full details.
 
 ---
 
@@ -255,11 +255,5 @@ Full license text in the LICENSE file.
 <br />
 
 **If this project helped you or impressed you — drop a ⭐ on the repo.**
-
-<br />
-
-![Made with HTML](https://img.shields.io/badge/Made_with-HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![Made with CSS](https://img.shields.io/badge/Made_with-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![Made with JS](https://img.shields.io/badge/Made_with-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
 </div>
