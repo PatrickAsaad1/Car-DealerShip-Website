@@ -306,10 +306,14 @@ body {
   z-index: 1000;
 }
 
-.Index-navbar img {
+.Index-navbar img,
+.logo {
   width: 180px;
   height: auto;
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Navigation links container */
@@ -1196,4 +1200,110 @@ body.Audi-rs7 {
 
 #signOutBtn:hover {
   color: red;
+}
+
+/* ===== NEW CAR PAGE BACKGROUNDS ===== */
+.car-bg-huracan,
+.car-bg-ferrari296,
+.car-bg-mclaren720s,
+.car-bg-gtr,
+.car-bg-supra,
+.car-bg-corvette,
+.car-bg-g63,
+.car-bg-rangerover,
+.car-bg-vantage,
+.car-bg-audir8 {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.car-bg-huracan {
+  background-image: url("../Assets/cars/lamborghini-huracan.jpg");
+}
+
+.car-bg-ferrari296 {
+  background-image: url("../Assets/cars/ferrari-296-gtb.jpg");
+}
+
+.car-bg-mclaren720s {
+  background-image: url("../Assets/cars/mclaren-720s.jpg");
+}
+
+.car-bg-gtr {
+  background-image: url("../Assets/cars/nissan-gtr.jpg");
+}
+
+.car-bg-supra {
+  background-image: url("../Assets/cars/toyota-gr-supra.jpg");
+}
+
+.car-bg-corvette {
+  background-image: url("../Assets/cars/corvette-c8.jpg");
+}
+
+.car-bg-g63 {
+  background-image: url("../Assets/cars/mercedes-g63-amg.jpg");
+}
+
+.car-bg-rangerover {
+  background-image: url("../Assets/cars/range-rover-sport.jpg");
+}
+
+.car-bg-vantage {
+  background-image: url("../Assets/cars/aston-martin-vantage.jpg");
+}
+
+.car-bg-audir8 {
+  background-image: url("../Assets/cars/audi-r8-v10.jpg");
+}
+
+/* ===== SEARCH APPEAR ANIMATION ===== */
+@keyframes carCardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.car-card.car-appear {
+  animation: carCardAppear 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ===== DEALER INQUIRY STATUS MESSAGE ===== */
+.dealer-status-msg {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  background: rgba(40, 167, 69, 0.18);
+  border: 1px solid rgba(40, 167, 69, 0.5);
+  color: #d4f8dc;
+}
+
+.dealer-status-msg.error {
+  background: rgba(220, 53, 69, 0.18);
+  border-color: rgba(220, 53, 69, 0.5);
+  color: #ffd6d9;
+}
+
+.dealer-status-msg a {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-card.car-appear {
+    animation: none;
+  }
 }

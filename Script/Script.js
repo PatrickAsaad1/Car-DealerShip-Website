@@ -35,36 +35,56 @@ const VALID_TEMPLATE_PAGES = [
   "",
   "404.html",
   "About-us.html",
+  "Aston-Martin-Vantage.html",
+  "Audi-R8-V10.html",
   "Audi-RS7.html",
   "BMW-IX3.html",
   "Bmw-m4.html",
   "Buy-Browse.html",
   "ChangePass.html",
+  "Chevrolet-Corvette-C8.html",
+  "Contact-dealer-Aston-Martin-Vantage.html",
+  "Contact-dealer-Audi-R8-V10.html",
   "Contact-dealer-Audi-rs7.html",
   "Contact-dealer-BMW-IX3.html",
   "Contact-dealer-bmw-m4.html",
+  "Contact-dealer-Chevrolet-Corvette-C8.html",
   "Contact-dealer-DODGE CHALLENGER SRT® HELLCAT.html",
   "Contact-dealer-Dodge.html",
+  "Contact-dealer-Ferrari-296-GTB.html",
   "Contact-dealer-Ford-Mustang.html",
   "Contact-dealer-Hummer EV.html",
+  "Contact-dealer-Lamborghini-Huracan.html",
+  "Contact-dealer-McLaren-720S.html",
   "Contact-dealer-Mercades-AMG-GT.html",
+  "Contact-dealer-Mercedes-G63-AMG.html",
+  "Contact-dealer-Nissan-GT-R.html",
   "Contact-dealer-Peugeot-208.html",
   "Contact-dealer-Porche-911.html",
+  "Contact-dealer-Range-Rover-Sport.html",
   "Contact-dealer-Tesla-cybertruck.html",
+  "Contact-dealer-Toyota-GR-Supra.html",
   "Contact-Us.html",
   "DODGE CHALLENGER SRT® HELLCAT.html",
   "Dodge.html",
+  "Ferrari-296-GTB.html",
   "Ford-Mustang.html",
   "Hummer EV.html",
   "index.html",
+  "Lamborghini-Huracan.html",
   "Login.html",
+  "McLaren-720S.html",
   "Mercades-AMG-GT.html",
+  "Mercedes-G63-AMG.html",
+  "Nissan-GT-R.html",
   "OTP.html",
   "Peugeot-208.html",
   "Porche-911.html",
+  "Range-Rover-Sport.html",
   "SendOTP.html",
   "Signup.html",
   "Tesla-cybertruck.html",
+  "Toyota-GR-Supra.html",
 ];
 
 function getCurrentPage() {
@@ -487,6 +507,20 @@ function validateChangePass() {
   });
 }
 
+const DEALER_EMAIL = "Patrickasaad0@gmail.com";
+
+// ============================================
+// LOCK LOGO FROM DRAGGING
+// ============================================
+function setupLogoProtection() {
+  document.querySelectorAll(".logo, .Index-navbar img").forEach(function (img) {
+    img.setAttribute("draggable", "false");
+    img.addEventListener("dragstart", function (event) {
+      event.preventDefault();
+    });
+  });
+}
+
 // ============================================
 // SEARCH FUNCTIONALITY (Buy-Browse Page)
 // ============================================
@@ -500,6 +534,14 @@ function setupSearch() {
   // If no search elements exist, exit
   if (!searchInput || !searchBtn || carCards.length === 0) {
     return;
+  }
+
+  function animateCard(card, index) {
+    card.classList.remove("car-appear");
+    card.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
+    // Force reflow so the animation replays cleanly every search
+    void card.offsetWidth;
+    card.classList.add("car-appear");
   }
 
   function filterCars() {
@@ -517,9 +559,11 @@ function setupSearch() {
 
       if (matches) {
         card.style.display = "flex";
+        animateCard(card, visibleCount);
         visibleCount++;
       } else {
         card.style.display = "none";
+        card.classList.remove("car-appear");
       }
     });
 
@@ -527,6 +571,11 @@ function setupSearch() {
       noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
     }
   }
+
+  // Initial staggered entrance animation
+  carCards.forEach(function (card, index) {
+    animateCard(card, index);
+  });
 
   // Button click
   searchBtn.addEventListener("click", filterCars);
@@ -543,26 +592,123 @@ function setupSearch() {
 }
 
 // ============================================
+// CONTACT DEALER FORM (Send to Patrickasaad0@gmail.com)
+// ============================================
+function getDealerCarName(form) {
+  if (form.dataset.car) {
+    return form.dataset.car;
+  }
+  const subtitle = document.querySelector(".dealer-subtitle");
+  if (subtitle) {
+    const match = subtitle.textContent.match(/Interested in the\s+([^?]+)\?/i);
+    if (match && match[1]) {
+      return match[1].trim();
+    }
+  }
+  return document.title.replace(/^Contact Dealer\s*-?\s*/i, "").trim() || "Vehicle";
+}
+
+function showDealerStatus(form, html, isError) {
+  let statusEl = form.querySelector(".dealer-status-msg");
+  if (!statusEl) {
+    statusEl = document.createElement("div");
+    statusEl.className = "dealer-status-msg";
+    form.appendChild(statusEl);
+  }
+  statusEl.classList.toggle("error", Boolean(isError));
+  statusEl.innerHTML = html;
+}
+
+function validateContactDealer(event) {
+  if (event) event.preventDefault();
+  const form =
+    (event && event.target && event.target.closest(".dealer-form")) ||
+    document.querySelector(".dealer-form");
+  if (!form) return;
+
+  const textInput = form.querySelector('input[type="text"]');
+  const emailInput = form.querySelector('input[type="email"]');
+  const phoneInput = form.querySelector('input[type="tel"]');
+  const messageInput = form.querySelector(".dealer-message");
+
+  const name = textInput ? textInput.value.trim() : "";
+  const email = emailInput ? emailInput.value.trim() : "";
+  const phone = phoneInput ? phoneInput.value.trim() : "";
+  const message = messageInput ? messageInput.value.trim() : "";
+
+  if (!name || !email || !phone) {
+    showDealerStatus(
+      form,
+      "Please fill in your full name, email address, and phone number.",
+      true,
+    );
+    return;
+  }
+
+  const carName = getDealerCarName(form);
+  const subject = `Car Inquiry: ${carName} - ${name}`;
+  const bodyLines = [
+    `Car: ${carName}`,
+    `Full Name: ${name}`,
+    `Email: ${email}`,
+    `Phone: ${phone}`,
+    "",
+    "Message:",
+    message || "(No additional message provided.)",
+  ];
+  const body = bodyLines.join("\n");
+
+  const gmailUrl =
+    `https://mail.google.com/mail/?view=cm&fs=1` +
+    `&to=${encodeURIComponent(DEALER_EMAIL)}` +
+    `&su=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+  const mailtoUrl =
+    `mailto:${DEALER_EMAIL}` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+
+  const opened = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    window.location.href = mailtoUrl;
+  }
+
+  showDealerStatus(
+    form,
+    `Ready to send your inquiry for <strong>${carName}</strong> to <strong>${DEALER_EMAIL}</strong>.<br>` +
+      `If Gmail didn't open automatically, <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer">click here for Gmail</a> ` +
+      `or <a href="${mailtoUrl}">open your email app</a>.`,
+    false,
+  );
+}
+
+function setupContactDealerForms() {
+  document.querySelectorAll(".dealer-form").forEach(function (form) {
+    form.addEventListener("submit", validateContactDealer);
+  });
+}
+
+// ============================================
 // PAGE ROUTER
 // ============================================
 
-function Check() {
+function Check(event) {
   const page = getCurrentPage();
 
-  if (page.includes("Contact-Dealer-")) {
-    validateContactDealer();
+  if (page.toLowerCase().includes("contact-dealer-")) {
+    validateContactDealer(event);
     return;
   }
 
   switch (page) {
     case "Contact-Dealer.html":
-      validateContactDealer();
+      validateContactDealer(event);
       break;
     case "Login.html":
       validateLogin();
       break;
     case "Signup.html":
-      validateSignup();
+      validateSignup(event);
       break;
     case "SendOTP.html":
       validateSendOTP();
@@ -574,16 +720,7 @@ function Check() {
       validateChangePass();
       break;
     default:
-      const validPages = [
-        "Login.html",
-        "Signup.html",
-        "SendOTP.html",
-        "OTP.html",
-        "ChangePass.html",
-      ];
-      if (!validPages.includes(page)) {
-        window.location.href = "404.html";
-      }
+      window.location.href = "404.html";
   }
 }
 
@@ -593,80 +730,20 @@ function Check() {
 
 document.addEventListener("DOMContentLoaded", function () {
   enforceValidTemplatePage();
+  setupLogoProtection();
   setupPasswordToggles();
   setupSearch();
-});
+  setupContactDealerForms();
 
-// ============================================
-// NEW: CONTACT DEALER BACKEND LINK
-// ============================================
-async function validateContactDealer() {
-  const nameInput = document.querySelector(
-    ".dealer-input[placeholder='Your Name']",
-  );
-  const emailInput = document.querySelector(
-    ".dealer-input[placeholder='Your Email']",
-  );
-  const messageInput = document.querySelector(".dealer-message");
-
-  if (!nameInput || !emailInput || !messageInput) return;
-
-  const token = localStorage.getItem("authToken");
-  if (!token) {
-    alert("You must be logged in to send an inquiry.");
-    window.location.href = "Login.html";
-    return;
-  }
-
-  if (
-    nameInput.value.trim() === "" ||
-    emailInput.value.trim() === "" ||
-    messageInput.value.trim() === ""
-  ) {
-    alert("Please fill in all fields.");
-    return;
-  }
-
-  try {
-    const response = await fetch("http://localhost:3000/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        message: messageInput.value.trim(),
-        carName: document.getElementById("carNameDisplay")?.innerText,
-      }),
-    });
-
-    if (response.ok) {
-      alert("Inquiry sent successfully!");
-    } else {
-      alert("Failed to send inquiry.");
-    }
-  } catch (error) {
-    console.error("Backend connection error:", error);
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
   const signupBtn = document.querySelector(".signup-btn");
-
   if (signupBtn) {
-    signupBtn.addEventListener("click", (e) => {
+    signupBtn.addEventListener("click", function (e) {
       e.preventDefault();
       validateSignup(e);
     });
   }
-});
 
-// ============================================
-// AUTH NAVIGATION TOGGLE
-// ============================================
-document.addEventListener("DOMContentLoaded", function () {
+  // AUTH NAVIGATION TOGGLE
   const guestLinks = document.getElementById("guest-links");
   const signOutBtn = document.getElementById("signOutBtn");
 
@@ -678,11 +755,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (guestLinks && signOutBtn) {
     if (isLoggedIn) {
-      // User is logged in: Hide Login/Register, show Sign Out
       guestLinks.style.display = "none";
       signOutBtn.style.display = "inline-block";
     } else {
-      // User is logged out: Show Login/Register, hide Sign Out
       guestLinks.style.display = "flex";
       signOutBtn.style.display = "none";
     }
@@ -690,9 +765,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Sign Out functionality
   if (signOutBtn) {
-    signOutBtn.addEventListener("click", () => {
-      localStorage.removeItem("authToken"); // Remove token
-      window.location.href = "index.html"; // Redirect home
+    signOutBtn.addEventListener("click", function () {
+      localStorage.removeItem("authToken");
+      window.location.href = "index.html";
     });
   }
 });
